@@ -17,11 +17,13 @@ const state = {
   modalChipId: null,
   modalPage: 1,
   modalMaxPage: 1,
+  modalZoom: 100,
   aiFaultId: null,
   aiSelectedLog: "",
   aiPeripheralSnapshot: "",
   aiPeripheralHint: null,
   lastPeripheralAudit: null,
+  lastAiReportMarkdown: "",
   aiStreaming: false,
   debugConfig: null,
   ws: null,
@@ -120,6 +122,18 @@ const els = {
   svdChipIdInput: document.getElementById("svdChipIdInput"),
   svdUploadBtn: document.getElementById("svdUploadBtn"),
   svdImportStatus: document.getElementById("svdImportStatus"),
+  workspaceMain: document.getElementById("workspaceMain"),
+  workspaceResizer: document.getElementById("workspaceResizer"),
+  emptyWelcome: document.getElementById("emptyWelcome"),
+  welcomeDemoSerialBtn: document.getElementById("welcomeDemoSerialBtn"),
+  welcomeDemoAuditBtn: document.getElementById("welcomeDemoAuditBtn"),
+  welcomePasteFaultBtn: document.getElementById("welcomePasteFaultBtn"),
+  copyAiReportBtn: document.getElementById("copyAiReportBtn"),
+  pdfZoomOutBtn: document.getElementById("pdfZoomOutBtn"),
+  pdfZoomResetBtn: document.getElementById("pdfZoomResetBtn"),
+  pdfZoomInBtn: document.getElementById("pdfZoomInBtn"),
+  pdfModalBody: document.getElementById("pdfModalBody"),
+  toastStack: document.getElementById("toastStack"),
 };
 
 async function apiJson(url, options = {}) {
@@ -146,6 +160,41 @@ function el(tag, className, textContent = "") {
   if (className) node.className = className;
   if (textContent) node.textContent = textContent;
   return node;
+}
+
+function showToast(kind, message, durationMs = 3600) {
+  if (!els.toastStack) return;
+  const item = el("div", `toast-item ${kind || "info"}`, message);
+  els.toastStack.appendChild(item);
+  setTimeout(() => {
+    item.remove();
+  }, durationMs);
+}
+
+async function copyText(text, successMsg = "已复制到剪贴板") {
+  if (!text) return;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    showToast("ok", successMsg, 2200);
+  } catch (err) {
+    showToast("err", `复制失败: ${err.message}`);
+  }
+}
+
+function syncWelcomeVisibility() {
+  if (!els.emptyWelcome) return;
+  els.emptyWelcome.classList.toggle("hidden", state.entries.length > 0);
 }
 
 function switchSideTab(tabName) {
@@ -192,6 +241,7 @@ function buildLineNode(entry) {
 }
 
 function renderAllEntries() {
+  syncWelcomeVisibility();
   const frag = document.createDocumentFragment();
   for (const entry of state.entries) {
     if (matchesFilter(entry)) {
@@ -209,6 +259,7 @@ function appendEntries(newLines) {
   for (const entry of newLines) {
     state.entries.push(entry);
   }
+  syncWelcomeVisibility();
   if (state.entries.length > MAX_DOM_LINES) {
     state.entries.splice(0, state.entries.length - MAX_DOM_LINES);
     renderAllEntries();
@@ -502,9 +553,15 @@ function renderSafeMarkdown(container, markdownText, chipId) {
         inCode = true;
         codeLines = [];
       } else {
+        const codeText = codeLines.join("\n");
+        const wrap = el("div", "code-block-wrap");
+        const copyBtn = el("button", "code-copy-btn", "📋 复制");
+        copyBtn.type = "button";
+        copyBtn.addEventListener("click", () => copyText(codeText, "已复制代码片段"));
         const pre = el("pre", "");
-        pre.textContent = codeLines.join("\n");
-        frag.appendChild(pre);
+        pre.textContent = codeText;
+        wrap.append(copyBtn, pre);
+        frag.appendChild(wrap);
         inCode = false;
         codeLines = [];
       }
@@ -631,6 +688,8 @@ async function startStreamingDiagnosis() {
   els.aiCitationsBar.replaceChildren();
   els.aiReasoningWrap.classList.add("hidden");
   els.aiReasoningText.textContent = "";
+  state.lastAiReportMarkdown = "";
+  els.copyAiReportBtn.classList.add("hidden");
   els.aiReportBody.replaceChildren(el("div", "empty-hint", "正在检索手册并等待首字响应..."));
 
   const chipId = els.chipSelect.value;
@@ -694,6 +753,8 @@ async function startStreamingDiagnosis() {
           els.aiReasoningText.textContent = fullReasoning;
         } else if (evt.type === "token") {
           fullReport += evt.text;
+          state.lastAiReportMarkdown = fullReport;
+          els.copyAiReportBtn.classList.remove("hidden");
           renderSafeMarkdown(els.aiReportBody, fullReport, chipId);
         } else if (evt.type === "done") {
           els.aiTtftBadge.textContent = `TTFT ${evt.ttft_ms}ms · 总耗时 ${evt.total_ms}ms`;
@@ -756,6 +817,17 @@ function openPdfPageModal(chipId, pageNum) {
   els.pdfModal.classList.remove("hidden");
 }
 
+function applyPdfZoom() {
+  els.pdfZoomResetBtn.textContent = `${state.modalZoom}%`;
+  if (state.modalZoom === 100) {
+    els.pdfPageImg.style.width = "";
+    els.pdfPageImg.style.maxWidth = "100%";
+  } else {
+    els.pdfPageImg.style.maxWidth = "none";
+    els.pdfPageImg.style.width = `${state.modalZoom}%`;
+  }
+}
+
 function updatePdfModalView() {
   const { modalChipId, modalPage } = state;
   if (!modalChipId) return;
@@ -764,6 +836,7 @@ function updatePdfModalView() {
   els.pdfOpenRawLink.href = `/api/rag/manuals/${modalChipId}/pdf#page=${modalPage}`;
   els.pdfPrevBtn.disabled = modalPage <= 1;
   els.pdfNextBtn.disabled = modalPage >= (state.modalMaxPage || 9999);
+  applyPdfZoom();
 }
 
 async function runRagSearch() {
@@ -980,7 +1053,7 @@ async function runPeripheralAudit(simulateScenario = "") {
   if (simulateScenario === "i2c1_busy_hang") peripheral = "I2C1";
   if (simulateScenario === "usart1_no_clk" || simulateScenario === "usart1_ore_error") peripheral = "USART1";
   if (!peripheral) {
-    alert("请先在下方导入该芯片的 CMSIS-SVD 文件");
+    showToast("warn", "请先在下方导入该芯片的 CMSIS-SVD 文件");
     return;
   }
   els.auditSwdBtn.disabled = true;
@@ -1100,7 +1173,7 @@ document.querySelectorAll(".audit-sim-btn").forEach((btn) => {
 els.svdUploadBtn.addEventListener("click", async () => {
   const file = els.svdFileInput.files?.[0];
   if (!file) {
-    alert("请先选择 .svd 文件");
+    showToast("warn", "请先选择 .svd 文件");
     return;
   }
   els.svdUploadBtn.disabled = true;
@@ -1264,7 +1337,7 @@ els.runManualAnalyzeBtn.addEventListener("click", async () => {
     });
     mergeFaults([fault], true);
   } catch (err) {
-    alert(`解析失败: ${err.message}`);
+    showToast("err", `解析失败: ${err.message}`);
   }
 });
 
@@ -1292,7 +1365,7 @@ els.ragIngestBtn.addEventListener("click", async () => {
     });
     await refreshRagStatus();
   } catch (err) {
-    alert(`导入失败: ${err.message}`);
+    showToast("err", `导入失败: ${err.message}`);
   } finally {
     els.ragIngestBtn.disabled = false;
   }
@@ -1301,7 +1374,7 @@ els.ragIngestBtn.addEventListener("click", async () => {
 els.ragUploadBtn.addEventListener("click", async () => {
   const file = els.ragPdfFileInput.files?.[0];
   if (!file) {
-    alert("请先选择 PDF 文件");
+    showToast("warn", "请先选择 PDF 文件");
     return;
   }
   els.ragUploadBtn.disabled = true;
@@ -1312,11 +1385,31 @@ els.ragUploadBtn.addEventListener("click", async () => {
     form.append("file", file);
     await apiJson("/api/rag/ingest/upload", { method: "POST", body: form });
     await refreshRagStatus();
+    showToast("ok", "芯片手册 PDF 已成功解析入库");
   } catch (err) {
-    alert(`上传失败: ${err.message}`);
+    showToast("err", `上传失败: ${err.message}`);
   } finally {
     els.ragUploadBtn.disabled = false;
   }
+});
+
+els.copyAiReportBtn.addEventListener("click", () => {
+  copyText(state.lastAiReportMarkdown, "已复制完整诊断报告 (Markdown)");
+});
+
+els.pdfZoomOutBtn.addEventListener("click", () => {
+  state.modalZoom = Math.max(60, state.modalZoom - 20);
+  applyPdfZoom();
+});
+
+els.pdfZoomResetBtn.addEventListener("click", () => {
+  state.modalZoom = 100;
+  applyPdfZoom();
+});
+
+els.pdfZoomInBtn.addEventListener("click", () => {
+  state.modalZoom = Math.min(220, state.modalZoom + 20);
+  applyPdfZoom();
 });
 
 els.pdfPrevBtn.addEventListener("click", () => {
@@ -1360,8 +1453,9 @@ els.connectBtn.addEventListener("click", async () => {
       body: JSON.stringify(body),
     });
     updateTelemetry(t);
+    showToast("ok", `已连接 ${t.port} (${t.mode.toUpperCase()})`);
   } catch (err) {
-    alert(`连接失败: ${err.message}`);
+    showToast("err", `连接失败: ${err.message}`);
   }
 });
 
@@ -1371,8 +1465,9 @@ els.burstBtn.addEventListener("click", async () => {
       method: "POST",
       body: JSON.stringify({ line_count: 5000, include_fault: true }),
     });
+    showToast("ok", "已注入 5,000 行突发压测流");
   } catch (err) {
-    alert(err.message);
+    showToast("err", err.message);
   }
 });
 
@@ -1412,9 +1507,98 @@ async function sendTx(payload) {
       }),
     });
   } catch (err) {
-    alert(`发送失败: ${err.message}`);
+    showToast("err", `发送失败: ${err.message}`);
   }
 }
+
+/* Resizable split pane */
+(function setupWorkspaceResizer() {
+  if (!els.workspaceResizer || !els.workspaceMain) return;
+  try {
+    const saved = Number(localStorage.getItem("mcu_inspector_width") || "0");
+    if (saved >= 360 && saved <= 860) {
+      els.workspaceMain.style.setProperty("--inspector-width", `${saved}px`);
+    }
+  } catch (_) {}
+
+  let dragging = false;
+  els.workspaceResizer.addEventListener("mousedown", (e) => {
+    dragging = true;
+    els.workspaceResizer.classList.add("dragging");
+    document.body.style.userSelect = "none";
+    document.body.style.cursor = "col-resize";
+    e.preventDefault();
+  });
+
+  window.addEventListener("mousemove", (e) => {
+    if (!dragging) return;
+    const rect = els.workspaceMain.getBoundingClientRect();
+    const maxW = Math.min(860, Math.floor(rect.width * 0.68));
+    const width = Math.max(360, Math.min(maxW, Math.round(rect.right - e.clientX)));
+    els.workspaceMain.style.setProperty("--inspector-width", `${width}px`);
+  });
+
+  window.addEventListener("mouseup", () => {
+    if (!dragging) return;
+    dragging = false;
+    els.workspaceResizer.classList.remove("dragging");
+    document.body.style.userSelect = "";
+    document.body.style.cursor = "";
+    const current = els.workspaceMain.style.getPropertyValue("--inspector-width").replace("px", "");
+    try {
+      if (current) localStorage.setItem("mcu_inspector_width", current);
+    } catch (_) {}
+  });
+})();
+
+/* Welcome empty-state quick launch actions */
+els.welcomeDemoSerialBtn.addEventListener("click", async () => {
+  const virtualOpt = Array.from(els.portSelect.options).find((o) => o.dataset.virtual === "true");
+  if (virtualOpt) {
+    els.portSelect.value = virtualOpt.value;
+  }
+  if (!state.connected) {
+    els.connectBtn.click();
+    setTimeout(() => {
+      sendTx("TEST_BUSFAULT");
+    }, 350);
+  } else {
+    await sendTx("TEST_BUSFAULT");
+  }
+});
+
+els.welcomeDemoAuditBtn.addEventListener("click", async () => {
+  switchSideTab("chip");
+  await runPeripheralAudit("i2c1_busy_hang");
+  showToast("ok", "已加载 I2C1 总线死锁仿真体检结果，可点击“AI 诊断外设”继续分析");
+});
+
+els.welcomePasteFaultBtn.addEventListener("click", () => {
+  switchSideTab("faults");
+  els.manualAnalyzeBox.classList.remove("hidden");
+  els.manualDumpInput.focus();
+});
+
+/* Keyboard shortcuts: Esc / Left / Right for PDF modal, Ctrl+L to clear terminal */
+window.addEventListener("keydown", (e) => {
+  const modalOpen = !els.pdfModal.classList.contains("hidden");
+  if (modalOpen) {
+    if (e.key === "Escape") {
+      els.pdfModal.classList.add("hidden");
+    } else if (e.key === "ArrowLeft" && state.modalPage > 1) {
+      state.modalPage -= 1;
+      updatePdfModalView();
+    } else if (e.key === "ArrowRight" && state.modalPage < (state.modalMaxPage || 9999)) {
+      state.modalPage += 1;
+      updatePdfModalView();
+    }
+    return;
+  }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "l") {
+    e.preventDefault();
+    els.clearBtn.click();
+  }
+});
 
 els.txForm.addEventListener("submit", async (e) => {
   e.preventDefault();

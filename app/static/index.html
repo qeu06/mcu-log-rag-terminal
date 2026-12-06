@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MCU Log & Manual RAG Terminal · Stage 4</title>
+  <title>MCU Log & Manual RAG Terminal · Stage 6</title>
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body>
@@ -80,7 +80,7 @@
     </section>
 
     <!-- Main Workspace -->
-    <main class="workspace">
+    <main class="workspace" id="workspaceMain">
       <!-- Left: Serial Terminal -->
       <section class="terminal-pane">
         <div class="pane-toolbar">
@@ -103,7 +103,26 @@
           </div>
         </div>
 
-        <div id="logViewport" class="log-viewport" role="log" aria-live="polite"></div>
+        <div class="log-stage">
+          <div id="logViewport" class="log-viewport" role="log" aria-live="polite"></div>
+          <div id="emptyWelcome" class="empty-welcome">
+            <div class="welcome-card">
+              <div class="welcome-badge">STAGE 6 · EMBEDDED AI WORKBENCH</div>
+              <h3>等待串口数据流或调试探针接入</h3>
+              <p>支持物理 UART/USB-CDC、OpenOCD SWD 无侵入抓取与 CMSIS-SVD 外设体检。无开发板也可点击下方快捷入口一键体验完整排障闭环：</p>
+              <div class="welcome-actions">
+                <button id="welcomeDemoSerialBtn" type="button" class="btn btn-primary">▶ 启动虚拟 STM32 并演示故障</button>
+                <button id="welcomeDemoAuditBtn" type="button" class="btn btn-accent">🧪 仿真 SWD 外设体检 (I2C 死锁)</button>
+                <button id="welcomePasteFaultBtn" type="button" class="btn btn-ghost">📋 粘贴崩溃日志解码</button>
+              </div>
+              <div class="welcome-shortcuts">
+                <span>快捷键：<code>Ctrl+L</code> 清屏</span>
+                <span><code>Esc</code> / <code>←</code> <code>→</code> 操控手册原页预览</span>
+                <span>中间竖条可左右拖拽调节分栏宽度</span>
+              </div>
+            </div>
+          </div>
+        </div>
 
         <form id="txForm" class="tx-bar">
           <select id="txEncoding" title="发送编码">
@@ -127,6 +146,8 @@
         </form>
       </section>
 
+      <div id="workspaceResizer" class="workspace-resizer" title="左右拖动调整诊断面板宽度"></div>
+
       <!-- Right: Fault Decoder, DeepSeek AI Diagnosis, Manual RAG & Chip Inspector -->
       <aside class="inspector-pane">
         <div class="side-tabs four-tabs">
@@ -141,12 +162,12 @@
         <!-- Tab 1: Fault Timeline & Bitfield Decoder -->
         <div id="tabFaults" class="tab-panel active">
           <div class="card">
-            <div class="card-header">
-              <h2>故障时间轴 (Fault Timeline)</h2>
-              <div class="inline-ctrl">
+            <div class="card-header card-header-wrap">
+              <h2>故障时间轴</h2>
+              <div class="inline-ctrl inline-ctrl-wrap">
                 <button id="swdReadBtn" class="btn btn-accent btn-xs" title="通过 OpenOCD / ST-Link 无侵入读取内核现场">🔌 SWD 读故障</button>
                 <button id="toggleDebugCfgBtn" class="btn btn-ghost btn-xs" title="配置 ELF / addr2line / OpenOCD">⚙️ ELF/SWD</button>
-                <button id="toggleManualBtn" class="btn btn-ghost btn-xs">粘贴日志解析</button>
+                <button id="toggleManualBtn" class="btn btn-ghost btn-xs">📋 粘贴日志</button>
                 <button id="clearFaultsBtn" class="btn btn-ghost btn-xs">清空</button>
               </div>
             </div>
@@ -230,7 +251,10 @@
           <div class="card">
             <div class="card-header">
               <h2>流式诊断报告 &amp; 手册页码溯源</h2>
-              <span class="badge" id="aiTtftBadge">-</span>
+              <div class="inline-ctrl">
+                <button id="copyAiReportBtn" type="button" class="btn btn-ghost btn-xs hidden" title="复制完整 Markdown 诊断报告">📋 复制报告</button>
+                <span class="badge" id="aiTtftBadge">-</span>
+              </div>
             </div>
             <div id="aiCitationsBar" class="citations-bar"></div>
             <details id="aiReasoningWrap" class="reasoning-wrap hidden">
@@ -374,17 +398,23 @@
       <div class="modal-head">
         <strong id="pdfModalTitle">手册原页预览</strong>
         <div class="inline-ctrl">
-          <button id="pdfPrevBtn" class="btn btn-ghost btn-xs">◀ 上一页</button>
-          <button id="pdfNextBtn" class="btn btn-ghost btn-xs">下一页 ▶</button>
+          <button id="pdfZoomOutBtn" type="button" class="btn btn-ghost btn-xs" title="缩小">−</button>
+          <button id="pdfZoomResetBtn" type="button" class="btn btn-ghost btn-xs" title="重置缩放">100%</button>
+          <button id="pdfZoomInBtn" type="button" class="btn btn-ghost btn-xs" title="放大">+</button>
+          <button id="pdfPrevBtn" type="button" class="btn btn-ghost btn-xs" title="上一页 (←)">◀ 上一页</button>
+          <button id="pdfNextBtn" type="button" class="btn btn-ghost btn-xs" title="下一页 (→)">下一页 ▶</button>
           <a id="pdfOpenRawLink" class="btn btn-accent btn-xs" target="_blank" rel="noopener">新窗口打开 PDF</a>
-          <button id="pdfCloseBtn" class="btn btn-danger btn-xs">关闭</button>
+          <button id="pdfCloseBtn" type="button" class="btn btn-danger btn-xs" title="关闭 (Esc)">关闭</button>
         </div>
       </div>
-      <div class="modal-body">
+      <div class="modal-body" id="pdfModalBody">
         <img id="pdfPageImg" alt="Manual PDF Page Preview" />
       </div>
     </div>
   </div>
+
+  <!-- Toast Notifications -->
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
 
   <script src="/static/app.js"></script>
 </body>
