@@ -24,7 +24,7 @@ html, body {
   background: var(--bg);
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 /* Custom sleek dark scrollbars for WebView2 / Chromium */
@@ -82,13 +82,13 @@ html, body {
 
 .brand h1 {
   margin: 0;
-  font-size: 15px;
+  font-size: 18px;
   font-weight: 600;
 }
 
 .subtitle {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
 }
 
@@ -107,8 +107,8 @@ html, body {
 
 .stage-pill {
   font-family: var(--mono);
-  font-size: 10px;
-  padding: 3px 8px;
+  font-size: 12px;
+  padding: 4px 10px;
   border-radius: 999px;
   background: rgba(56, 189, 248, 0.14);
   color: var(--accent);
@@ -129,7 +129,7 @@ html, body {
 }
 
 .ctrl-group > span {
-  font-size: 10px;
+  font-size: 12px;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -150,7 +150,7 @@ select, input[type="text"], input[type="password"], input[type="file"], textarea
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 6px 8px;
-  font-size: 12px;
+  font-size: 14px;
   outline: none;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
@@ -167,7 +167,7 @@ input[type="file"]::file-selector-button {
   border-radius: 4px;
   padding: 2px 8px;
   margin-right: 8px;
-  font-size: 11px;
+  font-size: 13px;
   cursor: pointer;
 }
 
@@ -185,7 +185,7 @@ input[type="file"]::file-selector-button:hover {
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 6px 12px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
   cursor: pointer;
   color: var(--text);
@@ -209,7 +209,7 @@ input[type="file"]::file-selector-button:hover {
 
 .btn-xs {
   padding: 3px 8px;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .btn:disabled {
@@ -260,7 +260,7 @@ input[type="file"]::file-selector-button:hover {
 
 .metric-label {
   display: block;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--muted);
   letter-spacing: 0.04em;
 }
@@ -269,7 +269,7 @@ input[type="file"]::file-selector-button:hover {
   display: block;
   margin-top: 2px;
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
@@ -293,7 +293,7 @@ input[type="file"]::file-selector-button:hover {
 .workspace {
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 5px var(--inspector-width, clamp(420px, 40vw, 580px));
+  grid-template-columns: minmax(0, 1fr) 5px var(--inspector-width, clamp(460px, 42vw, 640px));
   min-height: 0;
   min-width: 0;
 }
@@ -368,7 +368,7 @@ input[type="file"]::file-selector-button:hover {
   border: 1px solid var(--border);
   border-radius: 999px;
   padding: 4px 9px;
-  font-size: 11px;
+  font-size: 13px;
   cursor: pointer;
 }
 
@@ -388,7 +388,7 @@ input[type="file"]::file-selector-button:hover {
   display: flex;
   align-items: center;
   gap: 4px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   cursor: pointer;
 }
@@ -408,7 +408,7 @@ input[type="file"]::file-selector-button:hover {
   overflow-y: auto;
   padding: 8px 12px;
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.48;
   background: #080b11;
 }
@@ -440,7 +440,7 @@ input[type="file"]::file-selector-button:hover {
 .welcome-badge {
   align-self: flex-start;
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.06em;
   padding: 3px 9px;
   border-radius: 999px;
@@ -451,13 +451,13 @@ input[type="file"]::file-selector-button:hover {
 
 .welcome-card h3 {
   margin: 0;
-  font-size: 16px;
+  font-size: 19px;
   color: #f8fafc;
 }
 
 .welcome-card p {
   margin: 0;
-  font-size: 12.5px;
+  font-size: 14px;
   line-height: 1.6;
   color: var(--muted);
 }
@@ -475,13 +475,13 @@ input[type="file"]::file-selector-button:hover {
   gap: 12px;
   padding-top: 10px;
   border-top: 1px solid rgba(37, 48, 70, 0.8);
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
 }
 
 .welcome-shortcuts code {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 12px;
   padding: 1px 5px;
   border-radius: 4px;
   background: #0b0f17;
@@ -523,13 +523,13 @@ input[type="file"]::file-selector-button:hover {
 
 .log-seq {
   color: #475569;
-  min-width: 58px;
+  min-width: 66px;
   flex-shrink: 0;
 }
 
 .log-dir {
   font-weight: 600;
-  min-width: 30px;
+  min-width: 36px;
   flex-shrink: 0;
 }
 
@@ -560,7 +560,7 @@ input[type="file"]::file-selector-button:hover {
   border-radius: 4px;
   padding: 5px 8px;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 13px;
   cursor: pointer;
 }
 
@@ -599,7 +599,7 @@ input[type="file"]::file-selector-button:hover {
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 7px 6px;
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
@@ -623,7 +623,7 @@ input[type="file"]::file-selector-button:hover {
 
 .tab-count {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 13px;
   padding: 1px 6px;
   border-radius: 999px;
   background: rgba(239, 68, 68, 0.22);
@@ -662,7 +662,7 @@ input[type="file"]::file-selector-button:hover {
 
 .card-header h2 {
   margin: 0;
-  font-size: 12px;
+  font-size: 14px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--muted);
@@ -670,7 +670,7 @@ input[type="file"]::file-selector-button:hover {
 
 .badge {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 12px;
   padding: 2px 6px;
   border-radius: 4px;
   background: rgba(34, 197, 94, 0.14);
@@ -690,13 +690,13 @@ input[type="file"]::file-selector-button:hover {
 
 .manual-box textarea {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 13px;
   resize: vertical;
 }
 
 .empty-hint {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -734,7 +734,7 @@ input[type="file"]::file-selector-button:hover {
   justify-content: space-between;
   align-items: center;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .fault-sev {
@@ -747,7 +747,7 @@ input[type="file"]::file-selector-button:hover {
 }
 
 .fault-item-sub {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   white-space: nowrap;
   overflow: hidden;
@@ -766,7 +766,7 @@ input[type="file"]::file-selector-button:hover {
   border: 1px solid rgba(245, 158, 11, 0.35);
   border-radius: 6px;
   padding: 8px 10px;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.5;
   color: #fde68a;
 }
@@ -783,7 +783,7 @@ input[type="file"]::file-selector-button:hover {
   justify-content: space-between;
   align-items: center;
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .reg-name {
@@ -797,7 +797,7 @@ input[type="file"]::file-selector-button:hover {
 
 .reg-note {
   margin-top: 3px;
-  font-size: 11px;
+  font-size: 13px;
   color: #86efac;
 }
 
@@ -812,13 +812,13 @@ input[type="file"]::file-selector-button:hover {
   display: flex;
   align-items: flex-start;
   gap: 6px;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.4;
 }
 
 .bit-tag {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 12px;
   padding: 1px 5px;
   border-radius: 4px;
   background: rgba(239, 68, 68, 0.2);
@@ -833,7 +833,7 @@ input[type="file"]::file-selector-button:hover {
   border-radius: 6px;
   padding: 7px 9px;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 13px;
   color: #93c5fd;
   word-break: break-word;
 }
@@ -846,13 +846,13 @@ input[type="file"]::file-selector-button:hover {
   border-radius: 6px;
   padding: 6px 8px;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.45;
   color: var(--muted);
 }
 
 .section-sub {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--muted);
   margin-bottom: 4px;
@@ -861,9 +861,9 @@ input[type="file"]::file-selector-button:hover {
 /* Chip Inspector */
 .kv-grid {
   display: grid;
-  grid-template-columns: 82px 1fr;
+  grid-template-columns: 96px 1fr;
   gap: 4px 8px;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .kv-grid .k {
@@ -878,7 +878,7 @@ input[type="file"]::file-selector-button:hover {
 .mini-search {
   width: 135px;
   padding: 3px 6px !important;
-  font-size: 11px !important;
+  font-size: 13px !important;
 }
 
 .table-wrap {
@@ -890,7 +890,7 @@ input[type="file"]::file-selector-button:hover {
   width: 100%;
   border-collapse: collapse;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .mem-table th, .mem-table td {
@@ -911,7 +911,7 @@ input[type="file"]::file-selector-button:hover {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .roadmap li {
@@ -923,7 +923,7 @@ input[type="file"]::file-selector-button:hover {
 
 .roadmap li span {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 12px;
   padding: 2px 6px;
   border-radius: 4px;
   background: var(--panel-2);
@@ -957,7 +957,7 @@ input[type="file"]::file-selector-button:hover {
 .ingest-row input[type="file"] {
   flex: 1;
   min-width: 0;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .rag-search-form {
@@ -1009,7 +1009,7 @@ input[type="file"]::file-selector-button:hover {
 
 .rag-title {
   font-weight: 600;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--accent);
 }
 
@@ -1018,7 +1018,7 @@ input[type="file"]::file-selector-button:hover {
   flex-wrap: wrap;
   gap: 4px;
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .score-pill {
@@ -1034,7 +1034,7 @@ input[type="file"]::file-selector-button:hover {
   white-space: pre-wrap;
   word-break: break-word;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.45;
   color: #cbd5e1;
   max-height: 150px;
@@ -1049,7 +1049,7 @@ input[type="file"]::file-selector-button:hover {
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
 }
 
@@ -1109,7 +1109,7 @@ input[type="file"]::file-selector-button:hover {
   border: 1px solid rgba(56, 189, 248, 0.35);
   border-radius: 4px;
   padding: 0 6px;
-  font-size: 10px;
+  font-size: 12px;
   cursor: pointer;
   flex-shrink: 0;
 }
@@ -1128,7 +1128,7 @@ input[type="file"]::file-selector-button:hover {
   border-radius: 5px;
   background: var(--bg);
   border: 1px solid var(--border);
-  font-size: 11px;
+  font-size: 13px;
   color: var(--accent);
 }
 
@@ -1141,7 +1141,7 @@ input[type="file"]::file-selector-button:hover {
 
 .reasoning-wrap {
   margin-bottom: 8px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
 }
 
@@ -1151,9 +1151,9 @@ input[type="file"]::file-selector-button:hover {
 }
 
 .ai-report-body {
-  max-height: 410px;
+  max-height: 520px;
   overflow-y: auto;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.6;
   color: var(--text);
 }
@@ -1161,7 +1161,7 @@ input[type="file"]::file-selector-button:hover {
 .ai-report-body h2,
 .ai-report-body h3 {
   margin: 10px 0 4px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--accent);
 }
 
@@ -1177,7 +1177,7 @@ input[type="file"]::file-selector-button:hover {
 
 .ai-report-body code {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 13px;
   background: #172133;
   padding: 1px 4px;
   border-radius: 3px;
@@ -1192,7 +1192,7 @@ input[type="file"]::file-selector-button:hover {
   border: 1px solid var(--border);
   overflow-x: auto;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.45;
   color: #e2e8f0;
 }
@@ -1203,7 +1203,7 @@ input[type="file"]::file-selector-button:hover {
   padding: 5px 8px;
   border-radius: 4px;
   color: #fde68a;
-  font-size: 11px;
+  font-size: 13px;
   margin-bottom: 8px;
 }
 
@@ -1218,7 +1218,7 @@ input[type="file"]::file-selector-button:hover {
   border: 1px solid rgba(56, 189, 248, 0.45);
   color: var(--accent);
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 13px;
   cursor: pointer;
 }
 
@@ -1236,7 +1236,7 @@ input[type="file"]::file-selector-button:hover {
   background: var(--panel-2);
   border: 1px solid var(--border);
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.45;
   color: var(--muted);
 }
@@ -1253,7 +1253,7 @@ input[type="file"]::file-selector-button:hover {
   margin-bottom: 8px;
   padding: 6px 9px;
   border-radius: 6px;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.45;
   border: 1px solid var(--border);
   background: var(--panel-2);
@@ -1295,7 +1295,7 @@ input[type="file"]::file-selector-button:hover {
   flex-wrap: wrap;
   gap: 6px;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .src-loc-title {
@@ -1307,7 +1307,7 @@ input[type="file"]::file-selector-button:hover {
 }
 
 .src-role-pill {
-  font-size: 10px;
+  font-size: 12px;
   padding: 1px 5px;
   border-radius: 4px;
   background: rgba(56, 189, 248, 0.16);
@@ -1316,14 +1316,14 @@ input[type="file"]::file-selector-button:hover {
 }
 
 .src-file-loc {
-  font-size: 10px;
+  font-size: 12px;
   color: #fde68a;
 }
 
 .src-inlined,
 .src-fullpath {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 12px;
   color: var(--muted);
   word-break: break-all;
 }
@@ -1334,7 +1334,7 @@ input[type="file"]::file-selector-button:hover {
   border-radius: 5px;
   padding: 4px 0;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.45;
   overflow-x: auto;
 }
@@ -1356,7 +1356,7 @@ input[type="file"]::file-selector-button:hover {
 }
 
 .src-ln {
-  min-width: 48px;
+  min-width: 56px;
   color: #64748b;
   user-select: none;
 }
@@ -1379,7 +1379,7 @@ input[type="file"]::file-selector-button:hover {
   display: flex;
   flex-direction: column;
   gap: 7px;
-  max-height: 360px;
+  max-height: 440px;
   overflow-y: auto;
 }
 
@@ -1392,7 +1392,7 @@ input[type="file"]::file-selector-button:hover {
 .audit-alert {
   padding: 6px 8px;
   border-radius: 5px;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.45;
   border: 1px solid var(--border);
 }
@@ -1424,7 +1424,7 @@ input[type="file"]::file-selector-button:hover {
 
 .audit-field-pill {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 12px;
   padding: 1px 5px;
   border-radius: 4px;
   background: var(--panel-2);
@@ -1440,7 +1440,7 @@ input[type="file"]::file-selector-button:hover {
 
 .diff-pill {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 12px;
   padding: 1px 5px;
   border-radius: 4px;
   background: rgba(245, 158, 11, 0.15);
@@ -1468,7 +1468,7 @@ input[type="file"]::file-selector-button:hover {
   background: rgba(23, 31, 46, 0.92);
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -1494,7 +1494,7 @@ input[type="file"]::file-selector-button:hover {
   pointer-events: auto;
   padding: 9px 12px;
   border-radius: 8px;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.45;
   background: #162033;
   color: var(--text);
