@@ -8,6 +8,19 @@
 
 ---
 
+## 界面预览
+
+### 1. 桌面工作台总览与零硬件快速演示入口
+![桌面工作台总览](docs/images/01_overview.jpg)
+
+### 2. 高速串口采集与 Cortex-M 故障寄存器毫秒级解码
+![高速串口采集与 Cortex-M 故障解码](docs/images/02_fault_decoder.jpg)
+
+### 3. CMSIS-SVD 通用芯片导入与 SWD 外设寄存器实时体检
+![CMSIS-SVD 与 SWD 外设体检](docs/images/03_svd_peripheral_audit.jpg)
+
+---
+
 ## 为什么做这个工具？
 
 在 STM32 / ARM Cortex-M 实际调试过程中，往往会遇到四个高频痛点：
