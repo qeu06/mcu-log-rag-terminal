@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MCU Log & Manual RAG Terminal · Stage 4</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" id="connLed"></span>
+        <div>
+          <h1>MCU Log &amp; Manual RAG Terminal</h1>
+          <span class="subtitle">Deterministic Serial + Bitfield Pre-Parser + DeepSeek Manual RAG</span>
+        </div>
+        <span class="stage-pill">STAGE 6 · SVD + AUDIT</span>
+      </div>
+
+      <div class="controls">
+        <label class="ctrl-group">
+          <span>Chip Profile</span>
+          <select id="chipSelect"></select>
+        </label>
+
+        <label class="ctrl-group">
+          <span>Port / Source</span>
+          <div class="inline-ctrl">
+            <select id="portSelect"></select>
+            <button id="refreshPortsBtn" class="btn btn-icon" title="刷新串口列表">↻</button>
+          </div>
+        </label>
+
+        <label class="ctrl-group">
+          <span>Baudrate</span>
+          <select id="baudSelect">
+            <option value="115200" selected>115200</option>
+            <option value="460800">460800</option>
+            <option value="921600">921600</option>
+            <option value="1000000">1000000</option>
+            <option value="2000000">2000000</option>
+          </select>
+        </label>
+
+        <div class="ctrl-actions">
+          <button id="connectBtn" class="btn btn-primary">连接串口</button>
+          <button id="burstBtn" class="btn btn-accent" disabled title="仅虚拟仿真模式可用：注入 5000 行高频数据压测零丢包">⚡ 5K 突发压测</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Telemetry Strip -->
+    <section class="telemetry-strip">
+      <div class="metric">
+        <span class="metric-label">STATUS</span>
+        <span class="metric-value" id="statStatus">IDLE</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">THROUGHPUT</span>
+        <span class="metric-value" id="statThroughput">0.0 KB/s (0 bps)</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">LINE RATE</span>
+        <span class="metric-value" id="statLinesSec">0 /s (Total 0)</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">RING BUFFER</span>
+        <span class="metric-value" id="statRing">0 / 50,000</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">INGEST DROPS / FAULTS</span>
+        <span class="metric-value ok" id="statDropsFaults">0 drops · 0 faults</span>
+      </div>
+      <div class="metric metric-wide">
+        <span class="metric-label">LOG CAPTURE</span>
+        <span class="metric-value mono-dim" id="statLogFile">Not recording</span>
+      </div>
+    </section>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- Left: Serial Terminal -->
+      <section class="terminal-pane">
+        <div class="pane-toolbar">
+          <div class="filter-bar">
+            <input id="filterInput" type="text" placeholder="过滤日志关键字（如 HardFault / CFSR / ADC）..." />
+            <div class="filter-pills">
+              <button class="pill active" data-filter="ALL">ALL</button>
+              <button class="pill" data-filter="FAULT">FAULT/ERR</button>
+              <button class="pill" data-filter="TX">TX</button>
+              <button class="pill" data-filter="SYS">SYS</button>
+            </div>
+          </div>
+          <div class="toolbar-actions">
+            <label class="checkbox-label">
+              <input type="checkbox" id="autoScrollChk" checked />
+              <span>自动滚屏</span>
+            </label>
+            <button id="clearBtn" class="btn btn-ghost">清屏</button>
+            <a id="exportBtn" class="btn btn-ghost" href="/api/logs/export">导出 .log</a>
+          </div>
+        </div>
+
+        <div id="logViewport" class="log-viewport" role="log" aria-live="polite"></div>
+
+        <form id="txForm" class="tx-bar">
+          <select id="txEncoding" title="发送编码">
+            <option value="ascii" selected>ASCII</option>
+            <option value="hex">HEX</option>
+          </select>
+          <select id="txEnding" title="行尾结束符">
+            <option value="crlf" selected>\r\n</option>
+            <option value="lf">\n</option>
+            <option value="cr">\r</option>
+            <option value="none">None</option>
+          </select>
+          <input id="txInput" type="text" placeholder="发送串口指令（支持 PING / TEST_BUSFAULT / TEST_DIV0 / TEST_I2C_HANG）..." />
+          <div class="quick-cmds">
+            <button type="button" class="btn-chip" data-cmd="PING">PING</button>
+            <button type="button" class="btn-chip" data-cmd="TEST_BUSFAULT">BusFault</button>
+            <button type="button" class="btn-chip" data-cmd="TEST_DIV0">Div0</button>
+            <button type="button" class="btn-chip" data-cmd="TEST_I2C_HANG">I2C死锁</button>
+          </div>
+          <button type="submit" class="btn btn-primary">发送</button>
+        </form>
+      </section>
+
+      <!-- Right: Fault Decoder, DeepSeek AI Diagnosis, Manual RAG & Chip Inspector -->
+      <aside class="inspector-pane">
+        <div class="side-tabs four-tabs">
+          <button class="side-tab active" data-tab="faults">
+            故障解码 <span class="tab-count" id="faultCountBadge">0</span>
+          </button>
+          <button class="side-tab" data-tab="ai">AI 诊断</button>
+          <button class="side-tab" data-tab="rag">手册 RAG</button>
+          <button class="side-tab" data-tab="chip">外设体检 / 芯片</button>
+        </div>
+
+        <!-- Tab 1: Fault Timeline & Bitfield Decoder -->
+        <div id="tabFaults" class="tab-panel active">
+          <div class="card">
+            <div class="card-header">
+              <h2>故障时间轴 (Fault Timeline)</h2>
+              <div class="inline-ctrl">
+                <button id="swdReadBtn" class="btn btn-accent btn-xs" title="通过 OpenOCD / ST-Link 无侵入读取内核现场">🔌 SWD 读故障</button>
+                <button id="toggleDebugCfgBtn" class="btn btn-ghost btn-xs" title="配置 ELF / addr2line / OpenOCD">⚙️ ELF/SWD</button>
+                <button id="toggleManualBtn" class="btn btn-ghost btn-xs">粘贴日志解析</button>
+                <button id="clearFaultsBtn" class="btn btn-ghost btn-xs">清空</button>
+              </div>
+            </div>
+
+            <div id="debugConfigBox" class="manual-box hidden">
+              <div id="debugCfgStatus" class="debug-cfg-status">正在检测 ELF / addr2line / OpenOCD 工具链...</div>
+              <input id="debugElfPathInput" type="text" placeholder="ELF 固件路径（如 C:\path\to\project\build\firmware.elf）" />
+              <div class="rag-input-row">
+                <input id="debugAddr2lineInput" type="text" placeholder="arm-none-eabi-addr2line 路径（留空自动检测）" />
+                <input id="debugOpenocdInput" type="text" placeholder="openocd 路径（留空自动检测）" />
+              </div>
+              <div class="rag-input-row">
+                <input id="debugInterfaceInput" type="text" placeholder="OpenOCD interface (如 interface/stlink.cfg)" />
+                <input id="debugTargetInput" type="text" placeholder="OpenOCD target (留空随芯片档案)" />
+              </div>
+              <button id="saveDebugCfgBtn" class="btn btn-primary btn-xs">保存调试工具配置</button>
+            </div>
+
+            <div id="manualAnalyzeBox" class="manual-box hidden">
+              <textarea id="manualDumpInput" rows="4" placeholder="粘贴任意 Cortex-M 崩溃日志，例如:&#10;HardFault_Handler&#10;SCB->CFSR = 0x00008200&#10;SCB->BFAR = 0x40021000"></textarea>
+              <button id="runManualAnalyzeBtn" class="btn btn-primary btn-xs">立即本地解码</button>
+            </div>
+
+            <div id="swdNoticeBox" class="swd-notice hidden"></div>
+
+            <div id="faultTimeline" class="fault-timeline">
+              <div class="empty-hint">尚未捕获故障。连接虚拟仿真器并点击底部 BusFault / Div0 / Assert 可立即触发测试。</div>
+            </div>
+          </div>
+
+          <div class="card" id="faultDetailCard">
+            <div class="card-header">
+              <h2>寄存器位域解码 (Bitfield Decoder)</h2>
+              <span class="badge" id="faultLatencyBadge">-</span>
+            </div>
+            <div id="faultDetailBody" class="fault-detail-body">
+              <div class="empty-hint">从上方时间轴选择一个故障事件以查看 CFSR/HFSR/BFAR 位域展开与故障前上下文窗口。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: DeepSeek Constrained RAG Diagnosis -->
+        <div id="tabAi" class="tab-panel">
+          <div class="card">
+            <div class="card-header">
+              <h2>DeepSeek 受约束诊断引擎</h2>
+              <div class="inline-ctrl">
+                <span class="badge" id="llmModeBadge">-</span>
+                <button id="toggleLlmCfgBtn" class="btn btn-ghost btn-xs">⚙️ 配置 Key</button>
+              </div>
+            </div>
+
+            <div id="llmConfigBox" class="manual-box hidden">
+              <div class="quick-cmds">
+                <button type="button" class="btn-chip llm-preset" data-provider="deepseek" data-url="https://api.deepseek.com/v1" data-model="deepseek-chat">DeepSeek Chat</button>
+                <button type="button" class="btn-chip llm-preset" data-provider="deepseek" data-url="https://api.deepseek.com/v1" data-model="deepseek-reasoner">DeepSeek R1</button>
+                <button type="button" class="btn-chip llm-preset" data-provider="offline" data-url="https://api.deepseek.com/v1" data-model="deepseek-chat">离线兜底模式</button>
+              </div>
+              <input id="llmBaseUrlInput" type="text" placeholder="Base URL (如 https://api.deepseek.com/v1)" />
+              <div class="rag-input-row">
+                <input id="llmModelInput" type="text" placeholder="Model (如 deepseek-chat)" />
+                <input id="llmApiKeyInput" type="password" placeholder="输入 DeepSeek API Key (sk-...)" />
+              </div>
+              <button id="saveLlmCfgBtn" class="btn btn-primary btn-xs">保存配置</button>
+            </div>
+
+            <div id="aiTargetBar" class="ai-target-bar">
+              <span id="aiTargetLabel">当前上下文：最近 50 行串口日志</span>
+              <button id="aiClearTargetBtn" class="btn btn-ghost btn-xs hidden">重置</button>
+            </div>
+
+            <form id="aiDiagnoseForm" class="rag-search-form">
+              <textarea id="aiMacroInput" rows="2" placeholder="可选：粘贴工程宏定义/外设初始化代码（如 RCC/GPIO 初始化）..."></textarea>
+              <div class="rag-input-row">
+                <input id="aiQuestionInput" type="text" placeholder="输入追问或诊断指令（留空则自动诊断当前故障/日志）..." />
+                <button id="aiSubmitBtn" type="submit" class="btn btn-primary btn-xs">🚀 诊断</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>流式诊断报告 &amp; 手册页码溯源</h2>
+              <span class="badge" id="aiTtftBadge">-</span>
+            </div>
+            <div id="aiCitationsBar" class="citations-bar"></div>
+            <details id="aiReasoningWrap" class="reasoning-wrap hidden">
+              <summary>DeepSeek 思考过程 (Reasoning)</summary>
+              <pre id="aiReasoningText" class="rag-snippet"></pre>
+            </details>
+            <div id="aiReportBody" class="ai-report-body">
+              <div class="empty-hint">点击左侧串口任意行上的“问AI”，或在“故障解码”面板点击“🤖 DeepSeek 智能诊断”即可流式生成结构化诊断报告（支持点击 [P.页码] 直跳手册原页）。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Hybrid Manual RAG Search & Ingest -->
+        <div id="tabRag" class="tab-panel">
+          <div class="card">
+            <div class="card-header">
+              <h2>芯片手册知识库</h2>
+              <span class="badge" id="ragManualBadge">未索引</span>
+            </div>
+            <div id="ragManualInfo" class="empty-hint">正在加载手册状态...</div>
+            <div class="ingest-row">
+              <input id="ragPdfPathInput" type="text" placeholder="本地 PDF 路径（或下方上传）..." />
+              <button id="ragIngestBtn" class="btn btn-ghost btn-xs">导入索引</button>
+            </div>
+            <div class="ingest-row">
+              <input id="ragPdfFileInput" type="file" accept=".pdf" />
+              <button id="ragUploadBtn" class="btn btn-ghost btn-xs">上传 PDF</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>BM25 + 向量混合检索 (RRF)</h2>
+              <span class="badge" id="ragLatencyBadge">-</span>
+            </div>
+            <form id="ragSearchForm" class="rag-search-form">
+              <div class="rag-input-row">
+                <select id="ragPeriphSelect" title="按外设元数据前置过滤">
+                  <option value="">全部外设</option>
+                </select>
+                <input id="ragQueryInput" type="text" placeholder="输入寄存器或故障词（如 RCC_APB2ENR / USART_SR ORE）..." />
+              </div>
+              <button type="submit" class="btn btn-primary btn-xs">混合检索 Top-5</button>
+            </form>
+            <div id="ragResults" class="rag-results">
+              <div class="empty-hint">输入寄存器名称、位域或中文功能描述，查看 BM25 关键词 + 向量语义 RRF 重排结果与手册原页码。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Peripheral Live Audit, CMSIS-SVD Import & Chip Profile -->
+        <div id="tabChip" class="tab-panel">
+          <div class="card">
+            <div class="card-header">
+              <h2>SWD 外设寄存器实时体检 (CMSIS-SVD)</h2>
+              <span class="badge" id="auditBadge">就绪</span>
+            </div>
+            <div class="rag-input-row">
+              <select id="auditPeriphSelect" title="选择需要检查的外设">
+                <option value="USART1">USART1</option>
+              </select>
+              <label class="checkbox-label">
+                <input type="checkbox" id="auditIncludeRccChk" checked />
+                <span>联动查 RCC 时钟</span>
+              </label>
+              <button id="auditSwdBtn" type="button" class="btn btn-accent btn-xs">🔌 SWD 读取</button>
+            </div>
+            <div class="quick-cmds audit-sim-row">
+              <button type="button" class="btn-chip audit-sim-btn" data-sim="usart1_no_clk">🧪 仿真: 忘开USART时钟</button>
+              <button type="button" class="btn-chip audit-sim-btn" data-sim="i2c1_busy_hang">🧪 仿真: I2C死锁</button>
+              <button type="button" class="btn-chip audit-sim-btn" data-sim="usart1_ore_error">🧪 仿真: USART溢出ORE</button>
+              <button id="auditAskAiBtn" type="button" class="btn btn-primary btn-xs hidden">🤖 AI 诊断外设</button>
+            </div>
+            <div id="auditResultBox" class="audit-result-box">
+              <div class="empty-hint">无需芯片崩溃或串口打印：通过 SWD 实时读取外设与 RCC 寄存器，结合 CMSIS-SVD 展开位域并检测“忘开时钟 / I2C BUSY 死锁 / USART ORE 溢出”等配置异常，再一键交给 DeepSeek 诊断。</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>CMSIS-SVD 通用芯片导入</h2>
+              <span class="badge" id="svdCountBadge">通用 ARM Cortex-M</span>
+            </div>
+            <div class="empty-hint">上传任意厂商官方 <code>.svd</code> 文件（STM32F4/G4/H7、GD32、nRF52 等），自动解析外设地址映射、寄存器位域并生成芯片档案。</div>
+            <div class="ingest-row">
+              <input id="svdFileInput" type="file" accept=".svd,.xml" />
+              <input id="svdChipIdInput" type="text" placeholder="可选 chip_id（留空自动命名）" />
+              <button id="svdUploadBtn" type="button" class="btn btn-primary btn-xs">导入 SVD</button>
+            </div>
+            <div id="svdImportStatus" class="swd-notice hidden"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>当前芯片档案 (Chip Profile)</h2>
+              <span class="badge" id="chipArchBadge">-</span>
+            </div>
+            <div class="kv-grid" id="chipMetaGrid"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>外设地址映射 (Memory Map)</h2>
+              <input id="memSearch" class="mini-search" type="text" placeholder="搜外设/0x4002..." />
+            </div>
+            <div class="table-wrap">
+              <table class="mem-table">
+                <thead>
+                  <tr>
+                    <th>外设</th>
+                    <th>总线</th>
+                    <th>地址范围</th>
+                  </tr>
+                </thead>
+                <tbody id="memTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>工程阶段路线</h2>
+            </div>
+            <ul class="roadmap">
+              <li class="done"><span>阶段 1</span> 高速串口线程 + RingBuffer + 异步落盘</li>
+              <li class="done"><span>阶段 2</span> 故障状态机 + Cortex-M 位域解码器</li>
+              <li class="done"><span>阶段 3</span> PDF 手册 ETL + BM25/向量混合检索</li>
+              <li class="done"><span>阶段 4</span> DeepSeek 受约束诊断 + 原手册页码跳转</li>
+              <li class="done"><span>阶段 5</span> ELF/addr2line 源码定位 + OpenOCD SWD 无侵入抓现场</li>
+              <li class="done"><span>阶段 6</span> CMSIS-SVD 通用芯片导入 + SWD 外设寄存器实时体检</li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- PDF Page Preview Modal -->
+  <div id="pdfModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong id="pdfModalTitle">手册原页预览</strong>
+        <div class="inline-ctrl">
+          <button id="pdfPrevBtn" class="btn btn-ghost btn-xs">◀ 上一页</button>
+          <button id="pdfNextBtn" class="btn btn-ghost btn-xs">下一页 ▶</button>
+          <a id="pdfOpenRawLink" class="btn btn-accent btn-xs" target="_blank" rel="noopener">新窗口打开 PDF</a>
+          <button id="pdfCloseBtn" class="btn btn-danger btn-xs">关闭</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <img id="pdfPageImg" alt="Manual PDF Page Preview" />
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

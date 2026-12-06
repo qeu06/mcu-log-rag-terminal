@@ -1,0 +1,599 @@
+<?xml version="1.0" encoding="utf-8"?>
+<device schemaVersion="1.1" xmlns:xs="http://www.w3.org/2001/XMLSchema-instance">
+  <vendor>STMicroelectronics</vendor>
+  <name>STM32F103xx</name>
+  <version>1.0</version>
+  <description>STM32F103xx Core Peripherals CMSIS-SVD (RM0008 verified register set)</description>
+  <cpu>
+    <name>CM3</name>
+    <revision>r1p1</revision>
+    <endian>little</endian>
+    <mpuPresent>false</mpuPresent>
+    <fpuPresent>false</fpuPresent>
+    <nvicPrioBits>4</nvicPrioBits>
+  </cpu>
+  <size>32</size>
+  <resetValue>0x00000000</resetValue>
+  <peripherals>
+    <peripheral>
+      <name>RCC</name>
+      <description>Reset and clock control</description>
+      <groupName>RCC</groupName>
+      <baseAddress>0x40021000</baseAddress>
+      <addressBlock>
+        <offset>0</offset>
+        <size>0x400</size>
+        <usage>registers</usage>
+      </addressBlock>
+      <registers>
+        <register>
+          <name>CR</name>
+          <description>Clock control register</description>
+          <addressOffset>0x00</addressOffset>
+          <resetValue>0x00000083</resetValue>
+          <fields>
+            <field><name>HSION</name><description>Internal High Speed clock enable</description><bitOffset>0</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>HSIRDY</name><description>Internal High Speed clock ready flag</description><bitOffset>1</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>HSEON</name><description>External High Speed clock enable</description><bitOffset>16</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>HSERDY</name><description>External High Speed clock ready flag</description><bitOffset>17</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>HSEBYP</name><description>External High Speed clock bypass</description><bitOffset>18</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>CSSON</name><description>Clock Security System enable</description><bitOffset>19</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>PLLON</name><description>PLL enable</description><bitOffset>24</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>PLLRDY</name><description>PLL clock ready flag</description><bitOffset>25</bitOffset><bitWidth>1</bitWidth></field>
+          </fields>
+        </register>
+        <register>
+          <name>CFGR</name>
+          <description>Clock configuration register</description>
+          <addressOffset>0x04</addressOffset>
+          <resetValue>0x00000000</resetValue>
+          <fields>
+            <field>
+              <name>SW</name><description>System clock switch</description><bitOffset>0</bitOffset><bitWidth>2</bitWidth>
+              <enumeratedValues>
+                <enumeratedValue><name>HSI</name><description>HSI selected as system clock</description><value>0</value></enumeratedValue>
+                <enumeratedValue><name>HSE</name><description>HSE selected as system clock</description><value>1</value></enumeratedValue>
+                <enumeratedValue><name>PLL</name><description>PLL selected as system clock</description><value>2</value></enumeratedValue>
+              </enumeratedValues>
+            </field>
+            <field>
+              <name>SWS</name><description>System clock switch status</description><bitOffset>2</bitOffset><bitWidth>2</bitWidth>
+              <enumeratedValues>
+                <enumeratedValue><name>HSI</name><description>HSI active</description><value>0</value></enumeratedValue>
+                <enumeratedValue><name>HSE</name><description>HSE active</description><value>1</value></enumeratedValue>
+                <enumeratedValue><name>PLL</name><description>PLL active</description><value>2</value></enumeratedValue>
+              </enumeratedValues>
+            </field>
+            <field><name>HPRE</name><description>AHB prescaler</description><bitOffset>4</bitOffset><bitWidth>4</bitWidth></field>
+            <field><name>PPRE1</name><description>APB low-speed prescaler (APB1)</description><bitOffset>8</bitOffset><bitWidth>3</bitWidth></field>
+            <field><name>PPRE2</name><description>APB high-speed prescaler (APB2)</description><bitOffset>11</bitOffset><bitWidth>3</bitWidth></field>
+            <field><name>ADCPRE</name><description>ADC prescaler</description><bitOffset>14</bitOffset><bitWidth>2</bitWidth></field>
+            <field><name>PLLSRC</name><description>PLL entry clock source</description><bitOffset>16</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>PLLXTPRE</name><description>HSE divider for PLL entry</description><bitOffset>17</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>PLLMUL</name><description>PLL multiplication factor</description><bitOffset>18</bitOffset><bitWidth>4</bitWidth></field>
+          </fields>
+        </register>
+        <register>
+          <name>AHBENR</name>
+          <description>AHB peripheral clock enable register</description>
+          <addressOffset>0x14</addressOffset>
+          <resetValue>0x00000014</resetValue>
+          <fields>
+            <field><name>DMA1EN</name><description>DMA1 clock enable</description><bitOffset>0</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>DMA2EN</name><description>DMA2 clock enable</description><bitOffset>1</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>SRAMEN</name><description>SRAM interface clock enable</description><bitOffset>2</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>FLITFEN</name><description>FLITF clock enable</description><bitOffset>4</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>CRCEN</name><description>CRC clock enable</description><bitOffset>6</bitOffset><bitWidth>1</bitWidth></field>
+          </fields>
+        </register>
+        <register>
+          <name>APB2ENR</name>
+          <description>APB2 peripheral clock enable register</description>
+          <addressOffset>0x18</addressOffset>
+          <resetValue>0x00000000</resetValue>
+          <fields>
+            <field><name>AFIOEN</name><description>Alternate function I/O clock enable</description><bitOffset>0</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>IOPAEN</name><description>I/O port A clock enable</description><bitOffset>2</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>IOPBEN</name><description>I/O port B clock enable</description><bitOffset>3</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>IOPCEN</name><description>I/O port C clock enable</description><bitOffset>4</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>IOPDEN</name><description>I/O port D clock enable</description><bitOffset>5</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>IOPEEN</name><description>I/O port E clock enable</description><bitOffset>6</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>ADC1EN</name><description>ADC1 interface clock enable</description><bitOffset>9</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>ADC2EN</name><description>ADC2 interface clock enable</description><bitOffset>10</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>TIM1EN</name><description>TIM1 timer clock enable</description><bitOffset>11</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>SPI1EN</name><description>SPI1 clock enable</description><bitOffset>12</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>TIM8EN</name><description>TIM8 timer clock enable</description><bitOffset>13</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>USART1EN</name><description>USART1 clock enable</description><bitOffset>14</bitOffset><bitWidth>1</bitWidth></field>
+          </fields>
+        </register>
+        <register>
+          <name>APB1ENR</name>
+          <description>APB1 peripheral clock enable register</description>
+          <addressOffset>0x1C</addressOffset>
+          <resetValue>0x00000000</resetValue>
+          <fields>
+            <field><name>TIM2EN</name><description>Timer 2 clock enable</description><bitOffset>0</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>TIM3EN</name><description>Timer 3 clock enable</description><bitOffset>1</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>TIM4EN</name><description>Timer 4 clock enable</description><bitOffset>2</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>WWDGEN</name><description>Window watchdog clock enable</description><bitOffset>11</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>SPI2EN</name><description>SPI2 clock enable</description><bitOffset>14</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>USART2EN</name><description>USART2 clock enable</description><bitOffset>17</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>USART3EN</name><description>USART3 clock enable</description><bitOffset>18</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>I2C1EN</name><description>I2C1 clock enable</description><bitOffset>21</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>I2C2EN</name><description>I2C2 clock enable</description><bitOffset>22</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>USBEN</name><description>USB clock enable</description><bitOffset>23</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>CANEN</name><description>CAN clock enable</description><bitOffset>25</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>BKPEN</name><description>Backup interface clock enable</description><bitOffset>27</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>PWREN</name><description>Power interface clock enable</description><bitOffset>28</bitOffset><bitWidth>1</bitWidth></field>
+          </fields>
+        </register>
+        <register>
+          <name>CSR</name>
+          <description>Control/status register (reset flags)</description>
+          <addressOffset>0x24</addressOffset>
+          <resetValue>0x0C000000</resetValue>
+          <fields>
+            <field><name>LSION</name><description>Internal low speed oscillator enable</description><bitOffset>0</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>LSIRDY</name><description>Internal low speed oscillator ready</description><bitOffset>1</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>PINRSTF</name><description>PIN reset flag</description><bitOffset>26</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>PORRSTF</name><description>POR/PDR reset flag</description><bitOffset>27</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>SFTRSTF</name><description>Software reset flag</description><bitOffset>28</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>IWDGRSTF</name><description>Independent watchdog reset flag</description><bitOffset>29</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>WWDGRSTF</name><description>Window watchdog reset flag</description><bitOffset>30</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>LPWRRSTF</name><description>Low-power reset flag</description><bitOffset>31</bitOffset><bitWidth>1</bitWidth></field>
+          </fields>
+        </register>
+      </registers>
+    </peripheral>
+
+    <peripheral>
+      <name>USART1</name>
+      <description>Universal synchronous asynchronous receiver transmitter 1</description>
+      <groupName>USART</groupName>
+      <baseAddress>0x40013800</baseAddress>
+      <addressBlock><offset>0</offset><size>0x400</size><usage>registers</usage></addressBlock>
+      <registers>
+        <register>
+          <name>SR</name>
+          <description>Status register</description>
+          <addressOffset>0x00</addressOffset>
+          <resetValue>0x000000C0</resetValue>
+          <fields>
+            <field><name>PE</name><description>Parity error</description><bitOffset>0</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>FE</name><description>Framing error</description><bitOffset>1</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>NE</name><description>Noise error flag</description><bitOffset>2</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>ORE</name><description>Overrun error</description><bitOffset>3</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>IDLE</name><description>IDLE line detected</description><bitOffset>4</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>RXNE</name><description>Read data register not empty</description><bitOffset>5</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>TC</name><description>Transmission complete</description><bitOffset>6</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>TXE</name><description>Transmit data register empty</description><bitOffset>7</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>LBD</name><description>LIN break detection flag</description><bitOffset>8</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>CTS</name><description>CTS flag</description><bitOffset>9</bitOffset><bitWidth>1</bitWidth></field>
+          </fields>
+        </register>
+        <register>
+          <name>DR</name>
+          <description>Data register</description>
+          <addressOffset>0x04</addressOffset>
+          <resetValue>0x00000000</resetValue>
+          <fields>
+            <field><name>DR</name><description>Data value</description><bitOffset>0</bitOffset><bitWidth>9</bitWidth></field>
+          </fields>
+        </register>
+        <register>
+          <name>BRR</name>
+          <description>Baud rate register</description>
+          <addressOffset>0x08</addressOffset>
+          <resetValue>0x00000000</resetValue>
+          <fields>
+            <field><name>DIV_Fraction</name><description>Fraction of USARTDIV</description><bitOffset>0</bitOffset><bitWidth>4</bitWidth></field>
+            <field><name>DIV_Mantissa</name><description>Mantissa of USARTDIV</description><bitOffset>4</bitOffset><bitWidth>12</bitWidth></field>
+          </fields>
+        </register>
+        <register>
+          <name>CR1</name>
+          <description>Control register 1</description>
+          <addressOffset>0x0C</addressOffset>
+          <resetValue>0x00000000</resetValue>
+          <fields>
+            <field><name>SBK</name><description>Send break</description><bitOffset>0</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>RWU</name><description>Receiver wakeup</description><bitOffset>1</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>RE</name><description>Receiver enable</description><bitOffset>2</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>TE</name><description>Transmitter enable</description><bitOffset>3</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>IDLEIE</name><description>IDLE interrupt enable</description><bitOffset>4</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>RXNEIE</name><description>RXNE interrupt enable</description><bitOffset>5</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>TCIE</name><description>Transmission complete interrupt enable</description><bitOffset>6</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>TXEIE</name><description>TXE interrupt enable</description><bitOffset>7</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>PEIE</name><description>PE interrupt enable</description><bitOffset>8</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>PS</name><description>Parity selection</description><bitOffset>9</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>PCE</name><description>Parity control enable</description><bitOffset>10</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>M</name><description>Word length (0=8b, 1=9b)</description><bitOffset>12</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>UE</name><description>USART enable</description><bitOffset>13</bitOffset><bitWidth>1</bitWidth></field>
+          </fields>
+        </register>
+        <register>
+          <name>CR2</name>
+          <description>Control register 2</description>
+          <addressOffset>0x10</addressOffset>
+          <resetValue>0x00000000</resetValue>
+          <fields>
+            <field><name>STOP</name><description>STOP bits</description><bitOffset>12</bitOffset><bitWidth>2</bitWidth></field>
+          </fields>
+        </register>
+        <register>
+          <name>CR3</name>
+          <description>Control register 3</description>
+          <addressOffset>0x14</addressOffset>
+          <resetValue>0x00000000</resetValue>
+          <fields>
+            <field><name>EIE</name><description>Error interrupt enable</description><bitOffset>0</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>DMAR</name><description>DMA enable receiver</description><bitOffset>6</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>DMAT</name><description>DMA enable transmitter</description><bitOffset>7</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>RTSE</name><description>RTS enable</description><bitOffset>8</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>CTSE</name><description>CTS enable</description><bitOffset>9</bitOffset><bitWidth>1</bitWidth></field>
+          </fields>
+        </register>
+      </registers>
+    </peripheral>
+
+    <peripheral derivedFrom="USART1">
+      <name>USART2</name>
+      <description>Universal synchronous asynchronous receiver transmitter 2</description>
+      <baseAddress>0x40004400</baseAddress>
+    </peripheral>
+
+    <peripheral>
+      <name>I2C1</name>
+      <description>Inter integrated circuit 1</description>
+      <groupName>I2C</groupName>
+      <baseAddress>0x40005400</baseAddress>
+      <addressBlock><offset>0</offset><size>0x400</size><usage>registers</usage></addressBlock>
+      <registers>
+        <register>
+          <name>CR1</name>
+          <description>Control register 1</description>
+          <addressOffset>0x00</addressOffset>
+          <resetValue>0x00000000</resetValue>
+          <fields>
+            <field><name>PE</name><description>Peripheral enable</description><bitOffset>0</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>SMBUS</name><description>SMBus mode</description><bitOffset>1</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>ENGC</name><description>General call enable</description><bitOffset>6</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>NOSTRETCH</name><description>Clock stretching disable</description><bitOffset>7</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>START</name><description>Start generation</description><bitOffset>8</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>STOP</name><description>Stop generation</description><bitOffset>9</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>ACK</name><description>Acknowledge enable</description><bitOffset>10</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>POS</name><description>Acknowledge/PEC position</description><bitOffset>11</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>SWRST</name><description>Software reset</description><bitOffset>15</bitOffset><bitWidth>1</bitWidth></field>
+          </fields>
+        </register>
+        <register>
+          <name>CR2</name>
+          <description>Control register 2</description>
+          <addressOffset>0x04</addressOffset>
+          <resetValue>0x00000000</resetValue>
+          <fields>
+            <field><name>FREQ</name><description>Peripheral clock frequency (MHz)</description><bitOffset>0</bitOffset><bitWidth>6</bitWidth></field>
+            <field><name>ITERREN</name><description>Error interrupt enable</description><bitOffset>8</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>ITEVTEN</name><description>Event interrupt enable</description><bitOffset>9</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>ITBUFEN</name><description>Buffer interrupt enable</description><bitOffset>10</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>DMAEN</name><description>DMA requests enable</description><bitOffset>11</bitOffset><bitWidth>1</bitWidth></field>
+          </fields>
+        </register>
+        <register>
+          <name>OAR1</name>
+          <description>Own address register 1</description>
+          <addressOffset>0x08</addressOffset>
+          <resetValue>0x00000000</resetValue>
+          <fields>
+            <field><name>ADD</name><description>Interface address (7-bit)</description><bitOffset>1</bitOffset><bitWidth>7</bitWidth></field>
+            <field><name>ADDMODE</name><description>Addressing mode (0=7-bit, 1=10-bit)</description><bitOffset>15</bitOffset><bitWidth>1</bitWidth></field>
+          </fields>
+        </register>
+        <register>
+          <name>SR1</name>
+          <description>Status register 1</description>
+          <addressOffset>0x14</addressOffset>
+          <resetValue>0x00000000</resetValue>
+          <fields>
+            <field><name>SB</name><description>Start bit (Master mode)</description><bitOffset>0</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>ADDR</name><description>Address sent/matched</description><bitOffset>1</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>BTF</name><description>Byte transfer finished</description><bitOffset>2</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>STOPF</name><description>Stop detection</description><bitOffset>4</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>RxNE</name><description>Data register not empty</description><bitOffset>6</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>TxE</name><description>Data register empty</description><bitOffset>7</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>BERR</name><description>Bus error</description><bitOffset>8</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>ARLO</name><description>Arbitration lost</description><bitOffset>9</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>AF</name><description>Acknowledge failure (NACK)</description><bitOffset>10</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>OVR</name><description>Overrun/Underrun</description><bitOffset>11</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>TIMEOUT</name><description>Timeout or Tlow error</description><bitOffset>14</bitOffset><bitWidth>1</bitWidth></field>
+          </fields>
+        </register>
+        <register>
+          <name>SR2</name>
+          <description>Status register 2</description>
+          <addressOffset>0x18</addressOffset>
+          <resetValue>0x00000000</resetValue>
+          <fields>
+            <field><name>MSL</name><description>Master/slave</description><bitOffset>0</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>BUSY</name><description>Bus busy</description><bitOffset>1</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>TRA</name><description>Transmitter/receiver</description><bitOffset>2</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>GENCALL</name><description>General call address</description><bitOffset>4</bitOffset><bitWidth>1</bitWidth></field>
+          </fields>
+        </register>
+        <register>
+          <name>CCR</name>
+          <description>Clock control register</description>
+          <addressOffset>0x1C</addressOffset>
+          <resetValue>0x00000000</resetValue>
+          <fields>
+            <field><name>CCR</name><description>Clock control register in Fast/Standard mode</description><bitOffset>0</bitOffset><bitWidth>12</bitWidth></field>
+            <field><name>DUTY</name><description>Fast mode duty cycle</description><bitOffset>14</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>FS</name><description>I2C master mode selection (0=Sm, 1=Fm)</description><bitOffset>15</bitOffset><bitWidth>1</bitWidth></field>
+          </fields>
+        </register>
+        <register>
+          <name>TRISE</name>
+          <description>Maximum rise time register</description>
+          <addressOffset>0x20</addressOffset>
+          <resetValue>0x00000002</resetValue>
+          <fields>
+            <field><name>TRISE</name><description>Maximum rise time</description><bitOffset>0</bitOffset><bitWidth>6</bitWidth></field>
+          </fields>
+        </register>
+      </registers>
+    </peripheral>
+
+    <peripheral derivedFrom="I2C1">
+      <name>I2C2</name>
+      <description>Inter integrated circuit 2</description>
+      <baseAddress>0x40005800</baseAddress>
+    </peripheral>
+
+    <peripheral>
+      <name>SPI1</name>
+      <description>Serial peripheral interface 1</description>
+      <groupName>SPI</groupName>
+      <baseAddress>0x40013000</baseAddress>
+      <addressBlock><offset>0</offset><size>0x400</size><usage>registers</usage></addressBlock>
+      <registers>
+        <register>
+          <name>CR1</name>
+          <description>Control register 1</description>
+          <addressOffset>0x00</addressOffset>
+          <resetValue>0x00000000</resetValue>
+          <fields>
+            <field><name>CPHA</name><description>Clock phase</description><bitOffset>0</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>CPOL</name><description>Clock polarity</description><bitOffset>1</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>MSTR</name><description>Master selection</description><bitOffset>2</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>BR</name><description>Baud rate control</description><bitOffset>3</bitOffset><bitWidth>3</bitWidth></field>
+            <field><name>SPE</name><description>SPI enable</description><bitOffset>6</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>LSBFIRST</name><description>Frame format</description><bitOffset>7</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>SSI</name><description>Internal slave select</description><bitOffset>8</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>SSM</name><description>Software slave management</description><bitOffset>9</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>DFF</name><description>Data frame format (0=8b, 1=16b)</description><bitOffset>11</bitOffset><bitWidth>1</bitWidth></field>
+          </fields>
+        </register>
+        <register>
+          <name>CR2</name>
+          <description>Control register 2</description>
+          <addressOffset>0x04</addressOffset>
+          <resetValue>0x00000000</resetValue>
+          <fields>
+            <field><name>RXDMAEN</name><description>Rx buffer DMA enable</description><bitOffset>0</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>TXDMAEN</name><description>Tx buffer DMA enable</description><bitOffset>1</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>SSOE</name><description>SS output enable</description><bitOffset>2</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>ERRIE</name><description>Error interrupt enable</description><bitOffset>5</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>RXNEIE</name><description>RX buffer not empty interrupt enable</description><bitOffset>6</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>TXEIE</name><description>Tx buffer empty interrupt enable</description><bitOffset>7</bitOffset><bitWidth>1</bitWidth></field>
+          </fields>
+        </register>
+        <register>
+          <name>SR</name>
+          <description>Status register</description>
+          <addressOffset>0x08</addressOffset>
+          <resetValue>0x00000002</resetValue>
+          <fields>
+            <field><name>RXNE</name><description>Receive buffer not empty</description><bitOffset>0</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>TXE</name><description>Transmit buffer empty</description><bitOffset>1</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>CRCERR</name><description>CRC error flag</description><bitOffset>4</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>MODF</name><description>Mode fault</description><bitOffset>5</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>OVR</name><description>Overrun flag</description><bitOffset>6</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>BSY</name><description>Busy flag</description><bitOffset>7</bitOffset><bitWidth>1</bitWidth></field>
+          </fields>
+        </register>
+      </registers>
+    </peripheral>
+
+    <peripheral>
+      <name>GPIOA</name>
+      <description>General purpose I/O port A</description>
+      <groupName>GPIO</groupName>
+      <baseAddress>0x40010800</baseAddress>
+      <addressBlock><offset>0</offset><size>0x400</size><usage>registers</usage></addressBlock>
+      <registers>
+        <register>
+          <name>CRL</name>
+          <description>Port configuration register low (pins 0..7)</description>
+          <addressOffset>0x00</addressOffset>
+          <resetValue>0x44444444</resetValue>
+          <fields>
+            <field><name>MODE0</name><description>Port 0 mode</description><bitOffset>0</bitOffset><bitWidth>2</bitWidth></field>
+            <field><name>CNF0</name><description>Port 0 config</description><bitOffset>2</bitOffset><bitWidth>2</bitWidth></field>
+            <field><name>MODE1</name><description>Port 1 mode</description><bitOffset>4</bitOffset><bitWidth>2</bitWidth></field>
+            <field><name>CNF1</name><description>Port 1 config</description><bitOffset>6</bitOffset><bitWidth>2</bitWidth></field>
+            <field><name>MODE2</name><description>Port 2 mode</description><bitOffset>8</bitOffset><bitWidth>2</bitWidth></field>
+            <field><name>CNF2</name><description>Port 2 config</description><bitOffset>10</bitOffset><bitWidth>2</bitWidth></field>
+            <field><name>MODE3</name><description>Port 3 mode</description><bitOffset>12</bitOffset><bitWidth>2</bitWidth></field>
+            <field><name>CNF3</name><description>Port 3 config</description><bitOffset>14</bitOffset><bitWidth>2</bitWidth></field>
+            <field><name>MODE4</name><description>Port 4 mode</description><bitOffset>16</bitOffset><bitWidth>2</bitWidth></field>
+            <field><name>CNF4</name><description>Port 4 config</description><bitOffset>18</bitOffset><bitWidth>2</bitWidth></field>
+            <field><name>MODE5</name><description>Port 5 mode</description><bitOffset>20</bitOffset><bitWidth>2</bitWidth></field>
+            <field><name>CNF5</name><description>Port 5 config</description><bitOffset>22</bitOffset><bitWidth>2</bitWidth></field>
+            <field><name>MODE6</name><description>Port 6 mode</description><bitOffset>24</bitOffset><bitWidth>2</bitWidth></field>
+            <field><name>CNF6</name><description>Port 6 config</description><bitOffset>26</bitOffset><bitWidth>2</bitWidth></field>
+            <field><name>MODE7</name><description>Port 7 mode</description><bitOffset>28</bitOffset><bitWidth>2</bitWidth></field>
+            <field><name>CNF7</name><description>Port 7 config</description><bitOffset>30</bitOffset><bitWidth>2</bitWidth></field>
+          </fields>
+        </register>
+        <register>
+          <name>CRH</name>
+          <description>Port configuration register high (pins 8..15)</description>
+          <addressOffset>0x04</addressOffset>
+          <resetValue>0x44444444</resetValue>
+          <fields>
+            <field><name>MODE8</name><description>Port 8 mode</description><bitOffset>0</bitOffset><bitWidth>2</bitWidth></field>
+            <field><name>CNF8</name><description>Port 8 config</description><bitOffset>2</bitOffset><bitWidth>2</bitWidth></field>
+            <field><name>MODE9</name><description>Port 9 mode (USART1_TX)</description><bitOffset>4</bitOffset><bitWidth>2</bitWidth></field>
+            <field><name>CNF9</name><description>Port 9 config (USART1_TX)</description><bitOffset>6</bitOffset><bitWidth>2</bitWidth></field>
+            <field><name>MODE10</name><description>Port 10 mode (USART1_RX)</description><bitOffset>8</bitOffset><bitWidth>2</bitWidth></field>
+            <field><name>CNF10</name><description>Port 10 config (USART1_RX)</description><bitOffset>10</bitOffset><bitWidth>2</bitWidth></field>
+            <field><name>MODE11</name><description>Port 11 mode</description><bitOffset>12</bitOffset><bitWidth>2</bitWidth></field>
+            <field><name>CNF11</name><description>Port 11 config</description><bitOffset>14</bitOffset><bitWidth>2</bitWidth></field>
+            <field><name>MODE12</name><description>Port 12 mode</description><bitOffset>16</bitOffset><bitWidth>2</bitWidth></field>
+            <field><name>CNF12</name><description>Port 12 config</description><bitOffset>18</bitOffset><bitWidth>2</bitWidth></field>
+            <field><name>MODE13</name><description>Port 13 mode (SWDIO)</description><bitOffset>20</bitOffset><bitWidth>2</bitWidth></field>
+            <field><name>CNF13</name><description>Port 13 config (SWDIO)</description><bitOffset>22</bitOffset><bitWidth>2</bitWidth></field>
+            <field><name>MODE14</name><description>Port 14 mode (SWCLK)</description><bitOffset>24</bitOffset><bitWidth>2</bitWidth></field>
+            <field><name>CNF14</name><description>Port 14 config (SWCLK)</description><bitOffset>26</bitOffset><bitWidth>2</bitWidth></field>
+            <field><name>MODE15</name><description>Port 15 mode</description><bitOffset>28</bitOffset><bitWidth>2</bitWidth></field>
+            <field><name>CNF15</name><description>Port 15 config</description><bitOffset>30</bitOffset><bitWidth>2</bitWidth></field>
+          </fields>
+        </register>
+        <register>
+          <name>IDR</name>
+          <description>Port input data register</description>
+          <addressOffset>0x08</addressOffset>
+          <resetValue>0x00000000</resetValue>
+          <fields>
+            <field><name>IDR</name><description>Port input data bits [15:0]</description><bitOffset>0</bitOffset><bitWidth>16</bitWidth></field>
+          </fields>
+        </register>
+        <register>
+          <name>ODR</name>
+          <description>Port output data register</description>
+          <addressOffset>0x0C</addressOffset>
+          <resetValue>0x00000000</resetValue>
+          <fields>
+            <field><name>ODR</name><description>Port output data bits [15:0]</description><bitOffset>0</bitOffset><bitWidth>16</bitWidth></field>
+          </fields>
+        </register>
+      </registers>
+    </peripheral>
+
+    <peripheral derivedFrom="GPIOA">
+      <name>GPIOB</name>
+      <description>General purpose I/O port B</description>
+      <baseAddress>0x40010C00</baseAddress>
+    </peripheral>
+
+    <peripheral derivedFrom="GPIOA">
+      <name>GPIOC</name>
+      <description>General purpose I/O port C</description>
+      <baseAddress>0x40011000</baseAddress>
+    </peripheral>
+
+    <peripheral>
+      <name>TIM1</name>
+      <description>Advanced-control timer 1</description>
+      <groupName>TIM</groupName>
+      <baseAddress>0x40012C00</baseAddress>
+      <addressBlock><offset>0</offset><size>0x400</size><usage>registers</usage></addressBlock>
+      <registers>
+        <register>
+          <name>CR1</name><description>Control register 1</description><addressOffset>0x00</addressOffset>
+          <fields>
+            <field><name>CEN</name><description>Counter enable</description><bitOffset>0</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>UDIS</name><description>Update disable</description><bitOffset>1</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>URS</name><description>Update request source</description><bitOffset>2</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>OPM</name><description>One pulse mode</description><bitOffset>3</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>DIR</name><description>Direction</description><bitOffset>4</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>CMS</name><description>Center-aligned mode selection</description><bitOffset>5</bitOffset><bitWidth>2</bitWidth></field>
+            <field><name>ARPE</name><description>Auto-reload preload enable</description><bitOffset>7</bitOffset><bitWidth>1</bitWidth></field>
+          </fields>
+        </register>
+        <register>
+          <name>SMCR</name><description>Slave mode control register</description><addressOffset>0x08</addressOffset>
+          <fields>
+            <field><name>SMS</name><description>Slave mode selection (3=Encoder TI12)</description><bitOffset>0</bitOffset><bitWidth>3</bitWidth></field>
+            <field><name>TS</name><description>Trigger selection</description><bitOffset>4</bitOffset><bitWidth>3</bitWidth></field>
+          </fields>
+        </register>
+        <register>
+          <name>DIER</name><description>DMA/Interrupt enable register</description><addressOffset>0x0C</addressOffset>
+          <fields>
+            <field><name>UIE</name><description>Update interrupt enable</description><bitOffset>0</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>CC1IE</name><description>Capture/Compare 1 interrupt enable</description><bitOffset>1</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>CC2IE</name><description>Capture/Compare 2 interrupt enable</description><bitOffset>2</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>UDE</name><description>Update DMA request enable</description><bitOffset>8</bitOffset><bitWidth>1</bitWidth></field>
+          </fields>
+        </register>
+        <register>
+          <name>SR</name><description>Status register</description><addressOffset>0x10</addressOffset>
+          <fields>
+            <field><name>UIF</name><description>Update interrupt flag</description><bitOffset>0</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>CC1IF</name><description>Capture/Compare 1 interrupt flag</description><bitOffset>1</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>CC2IF</name><description>Capture/Compare 2 interrupt flag</description><bitOffset>2</bitOffset><bitWidth>1</bitWidth></field>
+          </fields>
+        </register>
+        <register>
+          <name>CNT</name><description>Counter</description><addressOffset>0x24</addressOffset>
+          <fields><field><name>CNT</name><description>Counter value</description><bitOffset>0</bitOffset><bitWidth>16</bitWidth></field></fields>
+        </register>
+        <register>
+          <name>PSC</name><description>Prescaler</description><addressOffset>0x28</addressOffset>
+          <fields><field><name>PSC</name><description>Prescaler value</description><bitOffset>0</bitOffset><bitWidth>16</bitWidth></field></fields>
+        </register>
+        <register>
+          <name>ARR</name><description>Auto-reload register</description><addressOffset>0x2C</addressOffset>
+          <fields><field><name>ARR</name><description>Auto-reload value</description><bitOffset>0</bitOffset><bitWidth>16</bitWidth></field></fields>
+        </register>
+      </registers>
+    </peripheral>
+
+    <peripheral derivedFrom="TIM1">
+      <name>TIM2</name>
+      <description>General-purpose timer 2</description>
+      <baseAddress>0x40000000</baseAddress>
+    </peripheral>
+
+    <peripheral>
+      <name>ADC1</name>
+      <description>Analog to digital converter 1</description>
+      <groupName>ADC</groupName>
+      <baseAddress>0x40012400</baseAddress>
+      <addressBlock><offset>0</offset><size>0x400</size><usage>registers</usage></addressBlock>
+      <registers>
+        <register>
+          <name>SR</name><description>Status register</description><addressOffset>0x00</addressOffset>
+          <fields>
+            <field><name>AWD</name><description>Analog watchdog flag</description><bitOffset>0</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>EOC</name><description>End of conversion</description><bitOffset>1</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>JEOC</name><description>Injected channel end of conversion</description><bitOffset>2</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>STRT</name><description>Regular channel Start flag</description><bitOffset>4</bitOffset><bitWidth>1</bitWidth></field>
+          </fields>
+        </register>
+        <register>
+          <name>CR1</name><description>Control register 1</description><addressOffset>0x04</addressOffset>
+          <fields>
+            <field><name>EOCIE</name><description>Interrupt enable for EOC</description><bitOffset>5</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>SCAN</name><description>Scan mode</description><bitOffset>8</bitOffset><bitWidth>1</bitWidth></field>
+          </fields>
+        </register>
+        <register>
+          <name>CR2</name><description>Control register 2</description><addressOffset>0x08</addressOffset>
+          <fields>
+            <field><name>ADON</name><description>A/D converter ON / OFF</description><bitOffset>0</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>CONT</name><description>Continuous conversion</description><bitOffset>1</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>CAL</name><description>A/D calibration</description><bitOffset>2</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>RSTCAL</name><description>Reset calibration</description><bitOffset>3</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>DMA</name><description>Direct memory access mode</description><bitOffset>8</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>ALIGN</name><description>Data alignment</description><bitOffset>11</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>EXTSEL</name><description>External event select for regular group</description><bitOffset>17</bitOffset><bitWidth>3</bitWidth></field>
+            <field><name>EXTTRIG</name><description>External trigger conversion mode</description><bitOffset>20</bitOffset><bitWidth>1</bitWidth></field>
+            <field><name>SWSTART</name><description>Start conversion of regular channels</description><bitOffset>22</bitOffset><bitWidth>1</bitWidth></field>
+          </fields>
+        </register>
+      </registers>
+    </peripheral>
+  </peripherals>
+</device>

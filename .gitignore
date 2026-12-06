@@ -1,0 +1,26 @@
+# Virtual environments & caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.vscode/
+.idea/
+
+# Build & packaging artifacts
+build/
+dist/
+*.lnk
+
+# Runtime logs & local secrets/indexes
+logs/
+.env
+*.key
+*.pem
+knowledge/llm_config.json
+knowledge/debug_tools.json
+knowledge/knowledge.db
+knowledge/knowledge.db-shm
+knowledge/knowledge.db-wal
+knowledge/models/
+knowledge/pdfs/
+knowledge/svd/

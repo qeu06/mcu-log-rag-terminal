@@ -1,0 +1,308 @@
+{
+  "chip_id": "stm32f103",
+  "display_name": "STM32F103xx (ARM Cortex-M3)",
+  "vendor": "STMicroelectronics",
+  "family": "STM32F1",
+  "arch": "arm-cortex-m3",
+  "endianness": "little",
+  "manual": {
+    "document_id": "RM0008",
+    "title": "STM32F101xx, STM32F102xx, STM32F103xx, STM32F105xx and STM32F107xx advanced Arm-based 32-bit MCUs Reference Manual",
+    "collection_name": "manual_stm32f103_rm0008"
+  },
+  "debug": {
+    "openocd_target": "target/stm32f1x.cfg"
+  },
+  "fault_patterns": [
+    {
+      "name": "HardFault",
+      "severity": "critical",
+      "pattern": "(?<![A-Za-z0-9_])(HardFault(?:_Handler)?|Hard\\s+Fault)",
+      "description": "Cortex-M3 unrecoverable or escalated fault exception"
+    },
+    {
+      "name": "BusFault",
+      "severity": "critical",
+      "pattern": "(?<![A-Za-z0-9_])(BusFault(?:_Handler)?|Bus\\s+Fault)",
+      "description": "Memory access or bus transaction fault (AHB/APB)"
+    },
+    {
+      "name": "MemManageFault",
+      "severity": "critical",
+      "pattern": "(?<![A-Za-z0-9_])(MemManage(?:_Handler)?|MemFault|MPU\\s+Fault)",
+      "description": "Memory protection or illegal instruction/data fetch"
+    },
+    {
+      "name": "UsageFault",
+      "severity": "critical",
+      "pattern": "(?<![A-Za-z0-9_])(UsageFault(?:_Handler)?|Usage\\s+Fault)",
+      "description": "Undefined instruction, unaligned access, or divide-by-zero"
+    },
+    {
+      "name": "AssertFailed",
+      "severity": "error",
+      "pattern": "(?<![A-Za-z0-9_])(assert_failed|assert_param|Error_Handler|ASSERT\\s+FAILED)",
+      "description": "HAL/SPL parameter assertion or fatal error handler"
+    },
+    {
+      "name": "WatchdogReset",
+      "severity": "warning",
+      "pattern": "(?<![A-Za-z0-9_])(Watchdog\\s+Reset|IWDGRSTF|WWDGRSTF)",
+      "description": "Independent or window watchdog timeout reset"
+    }
+  ],
+  "memory_map": [
+    {
+      "name": "FLASH_MEM",
+      "start": "0x08000000",
+      "end": "0x0807FFFF",
+      "bus": "ICode/DCode",
+      "description": "Main Flash memory (up to 512 KB)"
+    },
+    {
+      "name": "SRAM",
+      "start": "0x20000000",
+      "end": "0x2000FFFF",
+      "bus": "System",
+      "description": "Internal SRAM (up to 64 KB)"
+    },
+    {
+      "name": "MEMORY",
+      "start": "0x20010000",
+      "end": "0x3FFFFFFF",
+      "bus": "System/AHB",
+      "description": "Out-of-bounds SRAM / Reserved memory space (invalid pointer or stack/array overflow)"
+    },
+    {
+      "name": "TIM2",
+      "start": "0x40000000",
+      "end": "0x400003FF",
+      "bus": "APB1",
+      "description": "General-purpose timer 2"
+    },
+    {
+      "name": "TIM3",
+      "start": "0x40000400",
+      "end": "0x400007FF",
+      "bus": "APB1",
+      "description": "General-purpose timer 3"
+    },
+    {
+      "name": "TIM4",
+      "start": "0x40000800",
+      "end": "0x40000BFF",
+      "bus": "APB1",
+      "description": "General-purpose timer 4"
+    },
+    {
+      "name": "RTC",
+      "start": "0x40002800",
+      "end": "0x40002BFF",
+      "bus": "APB1",
+      "description": "Real-time clock"
+    },
+    {
+      "name": "WWDG",
+      "start": "0x40002C00",
+      "end": "0x40002FFF",
+      "bus": "APB1",
+      "description": "Window watchdog"
+    },
+    {
+      "name": "IWDG",
+      "start": "0x40003000",
+      "end": "0x400033FF",
+      "bus": "APB1",
+      "description": "Independent watchdog"
+    },
+    {
+      "name": "SPI2",
+      "start": "0x40003800",
+      "end": "0x40003BFF",
+      "bus": "APB1",
+      "description": "Serial peripheral interface 2"
+    },
+    {
+      "name": "USART2",
+      "start": "0x40004400",
+      "end": "0x400047FF",
+      "bus": "APB1",
+      "description": "Universal synchronous asynchronous receiver transmitter 2"
+    },
+    {
+      "name": "USART3",
+      "start": "0x40004800",
+      "end": "0x40004BFF",
+      "bus": "APB1",
+      "description": "Universal synchronous asynchronous receiver transmitter 3"
+    },
+    {
+      "name": "I2C1",
+      "start": "0x40005400",
+      "end": "0x400057FF",
+      "bus": "APB1",
+      "description": "Inter-integrated circuit interface 1"
+    },
+    {
+      "name": "I2C2",
+      "start": "0x40005800",
+      "end": "0x40005BFF",
+      "bus": "APB1",
+      "description": "Inter-integrated circuit interface 2"
+    },
+    {
+      "name": "CAN1",
+      "start": "0x40006400",
+      "end": "0x400067FF",
+      "bus": "APB1",
+      "description": "bxCAN1 controller"
+    },
+    {
+      "name": "BKP",
+      "start": "0x40006C00",
+      "end": "0x40006FFF",
+      "bus": "APB1",
+      "description": "Backup registers"
+    },
+    {
+      "name": "PWR",
+      "start": "0x40007000",
+      "end": "0x400073FF",
+      "bus": "APB1",
+      "description": "Power control"
+    },
+    {
+      "name": "AFIO",
+      "start": "0x40010000",
+      "end": "0x400103FF",
+      "bus": "APB2",
+      "description": "Alternate function I/O"
+    },
+    {
+      "name": "EXTI",
+      "start": "0x40010400",
+      "end": "0x400107FF",
+      "bus": "APB2",
+      "description": "External interrupt/event controller"
+    },
+    {
+      "name": "GPIOA",
+      "start": "0x40010800",
+      "end": "0x40010BFF",
+      "bus": "APB2",
+      "description": "General-purpose I/O port A"
+    },
+    {
+      "name": "GPIOB",
+      "start": "0x40010C00",
+      "end": "0x40010FFF",
+      "bus": "APB2",
+      "description": "General-purpose I/O port B"
+    },
+    {
+      "name": "GPIOC",
+      "start": "0x40011000",
+      "end": "0x400113FF",
+      "bus": "APB2",
+      "description": "General-purpose I/O port C"
+    },
+    {
+      "name": "GPIOD",
+      "start": "0x40011400",
+      "end": "0x400117FF",
+      "bus": "APB2",
+      "description": "General-purpose I/O port D"
+    },
+    {
+      "name": "GPIOE",
+      "start": "0x40011800",
+      "end": "0x40011BFF",
+      "bus": "APB2",
+      "description": "General-purpose I/O port E"
+    },
+    {
+      "name": "ADC1",
+      "start": "0x40012400",
+      "end": "0x400127FF",
+      "bus": "APB2",
+      "description": "Analog-to-digital converter 1"
+    },
+    {
+      "name": "ADC2",
+      "start": "0x40012800",
+      "end": "0x40012BFF",
+      "bus": "APB2",
+      "description": "Analog-to-digital converter 2"
+    },
+    {
+      "name": "TIM1",
+      "start": "0x40012C00",
+      "end": "0x40012FFF",
+      "bus": "APB2",
+      "description": "Advanced-control timer 1"
+    },
+    {
+      "name": "SPI1",
+      "start": "0x40013000",
+      "end": "0x400133FF",
+      "bus": "APB2",
+      "description": "Serial peripheral interface 1"
+    },
+    {
+      "name": "USART1",
+      "start": "0x40013800",
+      "end": "0x40013BFF",
+      "bus": "APB2",
+      "description": "Universal synchronous asynchronous receiver transmitter 1"
+    },
+    {
+      "name": "DMA1",
+      "start": "0x40020000",
+      "end": "0x400203FF",
+      "bus": "AHB",
+      "description": "Direct memory access controller 1"
+    },
+    {
+      "name": "DMA2",
+      "start": "0x40020400",
+      "end": "0x400207FF",
+      "bus": "AHB",
+      "description": "Direct memory access controller 2"
+    },
+    {
+      "name": "RCC",
+      "start": "0x40021000",
+      "end": "0x400213FF",
+      "bus": "AHB",
+      "description": "Reset and clock control"
+    },
+    {
+      "name": "FLASH_IF",
+      "start": "0x40022000",
+      "end": "0x400223FF",
+      "bus": "AHB",
+      "description": "Flash memory interface"
+    },
+    {
+      "name": "CRC",
+      "start": "0x40023000",
+      "end": "0x400233FF",
+      "bus": "AHB",
+      "description": "CRC calculation unit"
+    },
+    {
+      "name": "FSMC",
+      "start": "0x60000000",
+      "end": "0x6FFFFFFF",
+      "bus": "AHB/FSMC",
+      "description": "FSMC external memory Bank 1 (NOR/PSRAM; faults if unclocked or unavailable on package)"
+    },
+    {
+      "name": "SCS_SCB",
+      "start": "0xE000ED00",
+      "end": "0xE000ED8F",
+      "bus": "PPB",
+      "description": "Cortex-M3 System Control Block (CFSR, HFSR, BFAR, MMFAR)"
+    }
+  ]
+}

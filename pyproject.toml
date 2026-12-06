@@ -1,0 +1,20 @@
+[project]
+name = "mcu-log-rag-terminal"
+version = "0.6.0"
+description = "Deterministic embedded serial/SWD fault acquisition, CMSIS-SVD peripheral auditor, and chip-manual RAG diagnostic terminal"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "python-multipart>=0.0.9",
+    "pyserial>=3.5",
+    "pydantic>=2.7.0",
+    "pymupdf>=2.1.0",
+    "scikit-learn>=1.5.0",
+    "numpy>=2.0.0",
+    "pywebview>=6.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
