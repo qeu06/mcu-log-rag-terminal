@@ -64,7 +64,7 @@ flowchart LR
 需要 Python 3.11+：
 
 ```powershell
-git clone <your-repo-url>
+git clone https://github.com/qeu06/mcu-log-rag-terminal.git
 cd mcu-log-rag-terminal
 python -m venv .venv
 .\.venv\Scripts\pip.exe install -r requirements.txt
