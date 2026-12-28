@@ -140,13 +140,15 @@ def main() -> None:
             raise SystemExit("pywebview is not installed. Run: pip install pywebview") from exc
 
         webview.create_window(
-            title="MCU Log & Manual RAG Terminal",
+            title="MCU Diagnostic Terminal",
             url=base_url,
             width=1440,
             height=900,
             min_size=(1060, 700),
         )
-        webview.start()
+        bundle_root = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
+        icon_file = bundle_root / "app" / "static" / "app_icon.ico"
+        webview.start(icon=str(icon_file) if icon_file.is_file() else None)
     finally:
         server.should_exit = True
         server_thread.join(timeout=3.0)

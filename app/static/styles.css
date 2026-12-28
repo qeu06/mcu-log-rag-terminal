@@ -99,6 +99,14 @@ html, body {
   color: var(--muted);
 }
 
+.brand-icon-img {
+  width: 22px;
+  height: 22px;
+  display: block;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
 .brand h1 {
   margin: 0;
   font-size: 15px;

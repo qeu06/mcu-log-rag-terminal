@@ -16,7 +16,8 @@ $Shortcut.TargetPath = $PythonW
 $Shortcut.Arguments = "`"$EntryScript`""
 $Shortcut.WorkingDirectory = $ProjectRoot
 $Shortcut.Description = "MCU Log & Manual RAG Terminal (DeepSeek)"
-$Shortcut.IconLocation = "$env:SystemRoot\System32\shell32.dll,21"
+$IconPath = Join-Path $ProjectRoot "app\static\app_icon.ico"
+$Shortcut.IconLocation = if (Test-Path $IconPath) { "$IconPath,0" } else { "$env:SystemRoot\System32\shell32.dll,21" }
 $Shortcut.Save()
 
 Write-Host "桌面快捷方式已创建: $ShortcutPath" -ForegroundColor Green
