@@ -133,6 +133,7 @@ const els = {
   pdfZoomResetBtn: document.getElementById("pdfZoomResetBtn"),
   pdfZoomInBtn: document.getElementById("pdfZoomInBtn"),
   pdfModalBody: document.getElementById("pdfModalBody"),
+  statusBar: document.getElementById("statusBar"),
   toastStack: document.getElementById("toastStack"),
 };
 
@@ -287,12 +288,15 @@ function updateTelemetry(t) {
   state.mode = t.mode;
 
   els.connLed.classList.toggle("online", t.connected);
-  els.connectBtn.textContent = t.connected ? "断开串口" : "连接串口";
+  if (els.statusBar) els.statusBar.classList.toggle("online", t.connected);
+  els.connectBtn.textContent = t.connected
+    ? (t.mode === "virtual" ? "停止仿真" : "断开串口")
+    : "连接";
   els.connectBtn.classList.toggle("btn-danger", t.connected);
   els.connectBtn.classList.toggle("btn-primary", !t.connected);
   els.burstBtn.disabled = !(t.connected && t.mode === "virtual");
 
-  els.statStatus.textContent = t.connected ? `${t.mode.toUpperCase()} (${t.port})` : "IDLE";
+  els.statStatus.textContent = t.connected ? `${t.port} · ${t.baudrate}` : "IDLE";
   const kbPerSec = (t.rx_bytes_per_sec / 1024).toFixed(1);
   const bpsStr = Math.round(t.equiv_bps).toLocaleString();
   els.statThroughput.textContent = `${kbPerSec} KB/s (${bpsStr} bps)`;
@@ -352,9 +356,9 @@ function renderFaultDetail() {
   const frag = document.createDocumentFragment();
 
   const actionBar = el("div", "inline-ctrl");
-  const aiBtn = el("button", "btn btn-primary btn-xs", "🤖 DeepSeek 智能诊断");
+  const aiBtn = el("button", "btn btn-primary btn-xs", "AI 诊断");
   aiBtn.addEventListener("click", () => diagnoseFaultWithAi(fault));
-  const ragBtn = el("button", "btn btn-accent btn-xs", "🔍 检索关联手册");
+  const ragBtn = el("button", "btn btn-accent btn-xs", "检索手册");
   ragBtn.addEventListener("click", async () => {
     switchSideTab("rag");
     els.ragQueryInput.value = fault.rag_query;
@@ -366,7 +370,7 @@ function renderFaultDetail() {
     }
     await runRagSearch();
   });
-  const symBtn = el("button", "btn btn-ghost btn-xs", "🎯 解析源码");
+  const symBtn = el("button", "btn btn-xs", "解析源码");
   symBtn.title = "使用 ELF + arm-none-eabi-addr2line 定位 PC/LR 源码行";
   symBtn.addEventListener("click", () => symbolizeFault(fault, symBtn));
   actionBar.append(aiBtn, ragBtn, symBtn);
@@ -421,7 +425,7 @@ function renderFaultDetail() {
     const hint = el(
       "div",
       "empty-hint",
-      "尚未定位 C 源码行：点击上方“⚙️ ELF/SWD”配置对应 .elf 文件后，点“🎯 解析源码”即可展开源码上下文。"
+      "尚未定位 C 源码行：点击上方「ELF / SWD」配置对应 .elf 文件后，点「解析源码」即可展开源码上下文。"
     );
     frag.appendChild(hint);
   }
@@ -517,7 +521,7 @@ function appendInlineWithCitations(parent, text, chipId) {
           targetParent.appendChild(document.createTextNode(content.slice(lastIdx, match.index)));
         }
         const pageNum = Number(match[2] || match[3] || match[4]);
-        const chip = el("button", "page-jump-chip", `📖 P.${pageNum}`);
+        const chip = el("button", "page-jump-chip", `P.${pageNum}`);
         chip.type = "button";
         chip.title = `点击预览芯片手册第 ${pageNum} 页`;
         chip.addEventListener("click", () => openPdfPageModal(chipId, pageNum));
@@ -555,7 +559,7 @@ function renderSafeMarkdown(container, markdownText, chipId) {
       } else {
         const codeText = codeLines.join("\n");
         const wrap = el("div", "code-block-wrap");
-        const copyBtn = el("button", "code-copy-btn", "📋 复制");
+        const copyBtn = el("button", "code-copy-btn", "复制");
         copyBtn.type = "button";
         copyBtn.addEventListener("click", () => copyText(codeText, "已复制代码片段"));
         const pre = el("pre", "");
@@ -739,7 +743,7 @@ async function startStreamingDiagnosis() {
             const btn = el(
               "button",
               "page-jump-chip",
-              `📖 P.${cite.page_start} ${cite.register_name || cite.peripheral}`
+              `P.${cite.page_start} ${cite.register_name || cite.peripheral}`
             );
             btn.type = "button";
             btn.title = cite.section;
@@ -891,7 +895,7 @@ async function runRagSearch() {
         .join(" · ");
       foot.appendChild(el("span", "", metaText));
 
-      const jumpBtn = el("button", "btn btn-accent btn-xs", `📖 ${pageLabel} 预览原页`);
+      const jumpBtn = el("button", "btn btn-accent btn-xs", `${pageLabel} 预览原页`);
       jumpBtn.addEventListener("click", () => openPdfPageModal(hit.chip_id, hit.page_start));
       foot.appendChild(jumpBtn);
 
@@ -1218,17 +1222,17 @@ function renderDebugConfig(cfg) {
   const elfRow = el(
     "div",
     cfg.elf_exists ? "ok-txt" : "warn-txt",
-    cfg.elf_exists ? `✓ ELF 已就绪: ${cfg.elf_path}` : "✗ ELF 未配置或文件不存在"
+    cfg.elf_exists ? `[OK] ELF: ${cfg.elf_path}` : "[--] ELF 未配置或文件不存在"
   );
   const a2lRow = el(
     "div",
     cfg.addr2line_resolved ? "ok-txt" : "warn-txt",
-    cfg.addr2line_resolved ? `✓ addr2line: ${cfg.addr2line_resolved}` : "✗ 未检测到 arm-none-eabi-addr2line"
+    cfg.addr2line_resolved ? `[OK] addr2line: ${cfg.addr2line_resolved}` : "[--] 未检测到 arm-none-eabi-addr2line"
   );
   const ocdRow = el(
     "div",
     cfg.openocd_resolved ? "ok-txt" : "warn-txt",
-    cfg.openocd_resolved ? `✓ OpenOCD: ${cfg.openocd_resolved}` : "✗ 未检测到 openocd"
+    cfg.openocd_resolved ? `[OK] OpenOCD: ${cfg.openocd_resolved}` : "[--] 未检测到 openocd"
   );
   rows.push(elfRow, a2lRow, ocdRow);
   els.debugCfgStatus.replaceChildren(...rows);
